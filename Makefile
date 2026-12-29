@@ -9,10 +9,12 @@ BUILD_NUMBER := $(shell git rev-list --count HEAD 2>/dev/null || echo 1)
 BUILD_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo unknown)$(shell git diff --quiet HEAD 2>/dev/null || echo -modified)
 VERSION_ARGS := CURRENT_PROJECT_VERSION=$(BUILD_NUMBER) SLOPOMETER_COMMIT=$(BUILD_COMMIT)
 LOCKED_PACKAGES := -disableAutomaticPackageResolution -onlyUsePackageVersionsFromResolvedFile
-SWIFT_FORMAT := swift run --package-path Tools --scratch-path .build/tools-build --disable-automatic-resolution -c release swift-format
+# Debug build: optimizing swift-syntax takes minutes, linting this repo takes seconds.
+FORMATTER_ARGS := --package-path Tools --scratch-path .build/tools-build --disable-automatic-resolution
+SWIFT_FORMAT := swift run $(FORMATTER_ARGS) swift-format
 FORMATTED := Package.swift Tools/Package.swift App Shared Widget Sources Tests
 
-.PHONY: help doctor setup generate generate-check resolve lint format docs-check test build build-signed validate open run packaging-art dmg
+.PHONY: help doctor setup generate generate-check resolve formatter lint format docs-check test build build-signed validate open run packaging-art dmg
 
 help:
 	@printf '%s\n' 'setup       Check tools, regenerate the Xcode project, fetch locked dependencies' 'validate    Run lint, structure/docs checks, core tests, and native app build' 'test        Run the core package tests once' 'build       Build the unsigned Debug app (CI and validation)' 'run         Build a signed Debug app and launch it (manual)' 'open        Open the Xcode project' 'generate-check Fail if the Xcode project differs from project.yml' 'format      Format project-owned Swift files' 'generate    Regenerate the checked-in Xcode project with XcodeGen 2.46.0' 'packaging-art Render the checked-in DMG backgrounds and app icons' 'dmg         Package an app: APP=/path/Slopometer.app DMG=/new/path/Slopometer.dmg'
@@ -36,11 +38,17 @@ resolve:
 	swift package --package-path Tools --scratch-path .build/tools-build --force-resolved-versions resolve
 	xcodebuild -resolvePackageDependencies $(XCODE_ARGS) $(LOCKED_PACKAGES)
 
+# CI caches this binary and passes it back as SWIFT_FORMAT.
+formatter:
+	swift build $(FORMATTER_ARGS) --product swift-format
+	@mkdir -p .build/tools
+	cp "$$(swift build $(FORMATTER_ARGS) --show-bin-path)/swift-format" .build/tools/swift-format
+
 lint:
-	$(SWIFT_FORMAT) lint --strict --recursive $(FORMATTED)
+	$(SWIFT_FORMAT) lint --parallel --strict --recursive $(FORMATTED)
 
 format:
-	$(SWIFT_FORMAT) format --in-place --recursive $(FORMATTED)
+	$(SWIFT_FORMAT) format --parallel --in-place --recursive $(FORMATTED)
 
 docs-check:
 	python3 scripts/check_structure.py

@@ -1,9 +1,12 @@
 name: Validate
 
+# Skipped only when every changed file is Markdown; run `make docs-check` locally for those.
 on:
   pull_request:
+    paths-ignore: ["**/*.md"]
   push:
     branches: [main]
+    paths-ignore: ["**/*.md"]
 
 permissions:
   contents: read
@@ -26,5 +29,22 @@ jobs:
       - name: Check generated Xcode project
         run: |
           PATH="$(bash scripts/install_xcodegen.sh):$PATH" make generate-check
+      - name: Restore formatter
+        id: formatter
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: .build/tools/swift-format
+          # This file is hashed because it selects the Xcode that builds the formatter.
+          key: swift-format-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Tools/Package.swift', 'Tools/Package.resolved', 'Makefile', '.github/workflows/ci.yml') }}
+      - name: Build formatter
+        if: steps.formatter.outputs.cache-hit != 'true'
+        run: make formatter
+      # Saved before validation so a failing check does not cost the next run a rebuild.
+      - name: Save formatter
+        if: steps.formatter.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: .build/tools/swift-format
+          key: ${{ steps.formatter.outputs.cache-primary-key }}
       - name: Validate locked source
-        run: make validate
+        run: make validate SWIFT_FORMAT=.build/tools/swift-format

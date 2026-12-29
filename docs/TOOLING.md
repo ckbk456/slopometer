@@ -9,7 +9,7 @@ not a claim that another OS or CI run passed.
 | Xcode | 16.4+; CI explicitly selects 16.4 | Xcode 27.1, build 27A9275 |
 | Swift | Tools 6.1+, language mode 6 | Apple Swift 6.4 |
 | XcodeGen | 2.46.0; CI verifies the release archive SHA-256 | 2.46.0 |
-| Formatter | swift-format 601.0.0 pinned in `Tools/Package.swift` | Built from source with the selected toolchain |
+| Formatter | swift-format 601.0.0 pinned in `Tools/Package.swift` | Built from source with the selected toolchain; CI caches the binary |
 | GRDB | Exact 7.11.1 and committed resolution pins | Its tagged manifest requires Swift tools 6.1 |
 | Sparkle | Exact 2.10.0 (binary framework) in `project.yml`, pinned in `Package.resolved` | App target only; resolved 2026-10-18 |
 | Python | 3.9+ standard library for structural checks | 3.14 installation available |
