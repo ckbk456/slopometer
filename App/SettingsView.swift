@@ -134,17 +134,18 @@ struct SettingsView: View {
 
             Section {
                 Toggle("Enable daily goal", isOn: goalEnabled(bindable.settings))
+                    .id(SettingsAnchor.goal)
                 let goal = model.settings.goal ?? model.parkedGoal
                 Picker("Counts", selection: goalBinding(bindable.settings, \.metric, goal)) {
                     MetricOptions(tokenUsable: model.tokenUsable)
                 }
                 .tint(goal.metric.requiresToken && !model.tokenUsable ? .secondary : colors.mark)
                 .disabled(model.settings.goal == nil)
-                if model.settings.goal?.metric.requiresToken == true, !model.tokenUsable {
+                if model.goalPaused {
                     Text(
                         "\(goal.metric.title) needs a GitHub token, so this goal is paused. Choose Contributions, or add a token above."
                     )
-                    .font(.caption).foregroundStyle(.orange)
+                    .font(.caption).foregroundStyle(.secondary)
                 }
                 LabeledContent("Daily target") {
                     HStack(spacing: 6) {

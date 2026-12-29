@@ -66,7 +66,7 @@ struct WidgetsView: View {
                 Text(
                     "\(panel.wrappedValue.metric.title) needs a GitHub token. Choose Contributions, or add a token in Settings."
                 )
-                .font(.caption).foregroundStyle(.orange)
+                .font(.caption).foregroundStyle(.secondary)
             }
             switch size {
             case .small:

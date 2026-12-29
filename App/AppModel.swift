@@ -61,6 +61,8 @@ final class AppModel {
     private(set) var dataRemoved = false
 
     var openWindowAction: OpenWindowAction?
+    /// A place in Settings the menu bar panel asked for; the window clears it once shown.
+    var requestedSettings: SettingsAnchor?
     /// The opt-in notification for reaching the daily quota.
     let quotaNotifier = QuotaNotifier()
 
@@ -130,6 +132,10 @@ final class AppModel {
 
     /// A token verified for the current account (in a check this session, or remembered).
     var tokenUsable: Bool { tokens.contains { state(of: $0).counts } }
+
+    var goalPaused: Bool { settings.goalIsPaused(tokenUsable: tokenUsable) }
+    /// The same wording in the menu bar panel and the app window.
+    static let goalPausedNote = "Daily goal paused: PRs need a token"
 
     /// The connection in use, worded the same in the badge, Settings, and menu bar panel.
     var connectionLabel: String {
@@ -369,6 +375,11 @@ final class AppModel {
     func openMainWindow() {
         openWindowAction?(id: SlopometerApp.mainWindowID)
         NSApp.activate()
+    }
+
+    func openSettings(at anchor: SettingsAnchor) {
+        requestedSettings = anchor
+        openMainWindow()
     }
 
     // MARK: Internals

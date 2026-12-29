@@ -33,6 +33,8 @@ struct MenuPanel: View {
                         icon: "exclamationmark.triangle.fill", iconStyle: colors.warning,
                         title: notice)
                 }
+                ForEach(info, id: \.self) { PanelRow(icon: "info.circle", title: $0) }
+                if !needsLogin, model.goalPaused { pausedGoalRow }
                 if let version = updater.pendingVersion { updateRow(version) }
             }
             .padding(6)
@@ -268,12 +270,35 @@ struct MenuPanel: View {
         .padding(.vertical, density.pick(5, 3))
     }
 
-    /// Snapshot notices the headline does not already explain, plus widget sharing problems.
+    /// Problems only: something failed, or the count shown may be wrong.
     private var notices: [String] {
         guard !needsLogin else { return [] }
+        return snapshot.notices + [model.widgetProblem].compactMap { $0 }
+    }
+
+    /// States that are not problems and that the headline does not already explain.
+    private var info: [String] {
+        guard !needsLogin else { return [] }
         let tokenNotice = SnapshotBuilder.tokenNeededNotice(for: snapshot.metric)
-        return snapshot.notices.filter { !(needsToken && $0 == tokenNotice) }
-            + [model.widgetProblem].compactMap { $0 }
+        return (snapshot.info ?? []).filter { !(needsToken && $0 == tokenNotice) }
+    }
+
+    /// A choice to make rather than a fault, so it is gray and leads to the goal's settings.
+    private var pausedGoalRow: some View {
+        Button {
+            dismiss()
+            model.openSettings(at: .goal)
+        } label: {
+            PanelRow(icon: "pause.circle", title: AppModel.goalPausedNote) {
+                Text("Change")
+            } valueStyle: {
+                AnyShapeStyle(colors.markText)
+            }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .help("Change the daily goal in Settings")
+        .accessibilityLabel("\(AppModel.goalPausedNote). Change the daily goal in Settings.")
     }
 
     // MARK: Footer

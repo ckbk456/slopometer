@@ -285,6 +285,12 @@ says "target" instead of "quota"; code and stored names are unchanged. GitHub si
 deferred. Checks in
 the [desktop guide](testing/MANUAL%20TO-DO/desktop-and-appearance.md) are pending.
 
+Calmer notes (1.1.2): with only a username, the menu bar panel showed amber warnings although
+nothing was wrong. Amber now means a sync failed or the count may be wrong. The "Username only"
+warning is gone, waiting states are gray, and a PR goal without a token is a gray "paused" row
+that opens Daily goal in Settings. The check in the
+[desktop guide](testing/MANUAL%20TO-DO/desktop-and-appearance.md) is pending.
+
 One metric per widget (1.1.1): a widget set to Contributions kept showing a PR goal's count,
 target, and "Target reached" above its contributions chart. A widget now shows the target only
 when the goal counts its metric, else today's count of its own metric (SPEC updated on the

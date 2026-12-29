@@ -1,10 +1,11 @@
 import SlopometerCore
 import SwiftUI
 
-/// Places in Settings the dashboard can send someone to.
+/// Places in Settings the dashboard and menu bar panel can send someone to.
 enum SettingsAnchor: Hashable {
     case account
     case token
+    case goal
     case appearance
 }
 
@@ -49,7 +50,18 @@ struct MainView: View {
             .hidesSharedGlassBackground()
         }
         .translucentWindowBackground()
-        .onAppear { if model.accountLogin.isEmpty && !model.hasToken { tab = .settings } }
+        .onAppear {
+            if model.accountLogin.isEmpty && !model.hasToken { tab = .settings }
+            showRequestedSettings()
+        }
+        .onChange(of: model.requestedSettings) { showRequestedSettings() }
+    }
+
+    private func showRequestedSettings() {
+        guard let anchor = model.requestedSettings else { return }
+        model.requestedSettings = nil
+        settingsFocus = anchor
+        tab = .settings
     }
 }
 
@@ -275,13 +287,21 @@ struct DashboardView: View {
     private func notices(_ snapshot: DashboardSnapshot, gated: Bool) -> some View {
         let tokenNotice = SnapshotBuilder.tokenNeededNotice(for: snapshot.metric)
         let shown =
-            snapshot.notices.filter { !(gated && $0 == tokenNotice) }
-            + [model.widgetProblem].compactMap { $0 }
-        if !shown.isEmpty {
+            snapshot.notices + [model.widgetProblem].compactMap { $0 }
+            + (snapshot.info ?? []).filter { !(gated && $0 == tokenNotice) }
+        if !shown.isEmpty || model.goalPaused {
             VStack(alignment: .leading, spacing: 6) {
                 ForEach(shown, id: \.self) { notice in
                     Label(notice, systemImage: "info.circle")
                         .fixedSize(horizontal: false, vertical: true)
+                }
+                if model.goalPaused {
+                    HStack(spacing: 8) {
+                        Label(AppModel.goalPausedNote, systemImage: "pause.circle")
+                        Button("Change") { openSettings(.goal) }
+                            .controlSize(.small)
+                            .accessibilityLabel("Change daily goal")
+                    }
                 }
             }
             .font(.callout)

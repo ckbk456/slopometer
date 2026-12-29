@@ -69,7 +69,8 @@ struct SnapshotTests {
             problems: [], now: now)
         #expect(snapshot.tier == .usernameOnly)
         #expect(snapshot.points.allSatisfy { $0.count == nil })
-        #expect(snapshot.notices.contains { $0.contains("needs a GitHub token") })
+        #expect(snapshot.info?.contains { $0.contains("needs a GitHub token") } == true)
+        #expect(snapshot.notices.isEmpty)
     }
 
     @Test func averagesUseCompletedDaysAndTodayIsMarkedIncomplete() throws {
