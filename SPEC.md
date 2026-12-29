@@ -127,8 +127,9 @@ Display last successful sync and incomplete coverage alongside cached data.
 One active goal: metric (`Contributions`, `PRs opened`, or `Authored PRs merged`) and
 positive integer target. Contributions work with a public username or a token;
 PR goals require a usable token and use all readable repositories or the selected
-repository filter, with dates bucketed in the selected timezone. The Settings
-section keeps token-only options visible but disabled without a usable token.
+repository filter, with dates bucketed in the selected timezone. Without a
+usable token, every metric picker (Activity, Widgets, and Settings) keeps PR options
+visible but disabled, leaving only Contributions selectable.
 New goals default to Contributions in either mode. Goals are personal targets and never
 assess code quality.
 

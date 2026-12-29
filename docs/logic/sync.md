@@ -396,7 +396,7 @@ known zero remains zero. A widget shows the goal only when it counts the widget'
 
 Settings now groups the enable switch, Counts (all three metrics), Daily target,
 Notify when reached, and PR repositories under Daily goal, with compact (?) guidance.
-PR metric choices, repository controls, and targets/notifications for an unavailable PR
+PR metric choices (in Activity, Widgets, and Settings, through the shared `MetricOptions`), repository controls, and targets/notifications for an unavailable PR
 goal are disabled without a usable token. Counts remains usable so an enabled PR goal
 can be switched to Contributions. Enabling a parked PR goal without a token chooses
 Contributions; losing a token while a goal is enabled preserves that PR setting and

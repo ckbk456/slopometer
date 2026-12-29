@@ -308,6 +308,9 @@ checks below were not separately reported and remain pending.
       a size's headline, metric, view, or window updates only that size and its preview;
       changing the Activity tab's metric or view changes no widget. Quota headline without an active quota shows
       today's count; a PR metric without a token shows the token message in that size.
+- [ ] No token (1.1.1): with only a username, PRs opened and Authored PRs merged are grayed out
+      and cannot be chosen in the Activity, Widgets, and Daily goal metric pickers. A PR goal or widget
+      kept from before says it needs a token, and Contributions can still be chosen.
 - [ ] Widget and goal metrics (1.1.1): with a PR goal and the Daily target headline, set a size
       to Contributions. It shows "contributions today so far" with no target, meter, or "Target
       reached", and the tab explains why. Set the goal's Counts to Contributions: the target returns.

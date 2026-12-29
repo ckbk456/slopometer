@@ -4,6 +4,7 @@ import SwiftUI
 /// Per-size widget settings, each beside a live preview of what that size shows.
 struct WidgetsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.slopColors) private var colors
 
     var body: some View {
         @Bindable var model = model
@@ -56,11 +57,14 @@ struct WidgetsView: View {
                 }
             }
             Picker("Metric", selection: panel.metric) {
-                ForEach(Metric.allCases) { Text($0.title).tag($0) }
+                MetricOptions(tokenUsable: model.tokenUsable)
             }
+            .tint(
+                panel.wrappedValue.metric.requiresToken && !model.tokenUsable
+                    ? .secondary : colors.mark)
             if panel.wrappedValue.metric.requiresToken, !model.tokenUsable {
                 Text(
-                    "\(panel.wrappedValue.metric.title) needs a GitHub token."
+                    "\(panel.wrappedValue.metric.title) needs a GitHub token. Choose Contributions, or add a token in Settings."
                 )
                 .font(.caption).foregroundStyle(.orange)
             }

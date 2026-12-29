@@ -4,6 +4,7 @@ import SwiftUI
 
 struct SettingsView: View {
     @Environment(AppModel.self) private var model
+    @Environment(\.slopColors) private var colors
     @Environment(Updater.self) private var updater
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Binding var focus: SettingsAnchor?
@@ -135,11 +136,16 @@ struct SettingsView: View {
                 Toggle("Enable daily goal", isOn: goalEnabled(bindable.settings))
                 let goal = model.settings.goal ?? model.parkedGoal
                 Picker("Counts", selection: goalBinding(bindable.settings, \.metric, goal)) {
-                    Text("Contributions").tag(Metric.contributions)
-                    Text("PRs opened").tag(Metric.prsOpened).disabled(!model.tokenUsable)
-                    Text("Authored PRs merged").tag(Metric.prsMerged).disabled(!model.tokenUsable)
+                    MetricOptions(tokenUsable: model.tokenUsable)
                 }
+                .tint(goal.metric.requiresToken && !model.tokenUsable ? .secondary : colors.mark)
                 .disabled(model.settings.goal == nil)
+                if model.settings.goal?.metric.requiresToken == true, !model.tokenUsable {
+                    Text(
+                        "\(goal.metric.title) needs a GitHub token, so this goal is paused. Choose Contributions, or add a token above."
+                    )
+                    .font(.caption).foregroundStyle(.orange)
+                }
                 LabeledContent("Daily target") {
                     HStack(spacing: 6) {
                         TargetField(value: targetBinding(bindable.settings, goal))
