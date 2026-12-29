@@ -160,7 +160,7 @@ struct AppearanceSettings: View {
             header(
                 "Appearance",
                 caption:
-                    "Light or Dark applies to the window, menu bar panel, and widget. Colors cover activity, the accent, the average line, and quota achievements."
+                    "Light or Dark applies to the window, menu bar panel, and widget. Colors cover activity, the accent, the average line, and target achievements."
             )
         }
     }
@@ -309,13 +309,13 @@ struct AppearanceSettings: View {
                 }
             }
             HStack(alignment: .firstTextBaseline) {
-                Picker("Quota meter", selection: field(\.meter)) {
+                Picker("Target meter", selection: field(\.meter)) {
                     ForEach(MeterColoring.allCases) { Text($0.title).tag($0) }
                 }
                 .pickerStyle(.segmented)
                 .fixedSize()
                 Spacer()
-                InfoButton("About quota meter colors") {
+                InfoButton("About target meter colors") {
                     Text(
                         "Accent fills every completed tick with the accent color. Gradient walks the activity colors from the first tick to the target."
                     )
@@ -341,7 +341,7 @@ struct AppearanceSettings: View {
                     $0.achievement = $1
                 },
                 explanation:
-                    "Borders and checkmarks for reached quotas. Automatic uses the system light or dark foreground, independent of activity colors. Turn it off to choose a color."
+                    "Borders and checkmarks for reached targets. Automatic uses the system light or dark foreground, independent of activity colors. Turn it off to choose a color."
             )
             HStack(spacing: 12) {
                 ColorSwatchButton(

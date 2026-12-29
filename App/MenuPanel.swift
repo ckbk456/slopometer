@@ -76,7 +76,7 @@ struct MenuPanel: View {
     private func quotaHero(_ quota: DashboardSnapshot.Quota) -> some View {
         VStack(alignment: .leading, spacing: density.pick(14, 10)) {
             VStack(alignment: .leading, spacing: 6) {
-                metricCaption("Daily slop quota")
+                metricCaption("Daily slop target")
                 HStack(alignment: .firstTextBaseline, spacing: 4) {
                     Text("\(quota.count)")
                         .font(.system(size: 40, weight: .semibold, design: .rounded))
@@ -99,7 +99,7 @@ struct MenuPanel: View {
                 QuotaAchievementLabel(achievement: achievement)
             }
             QuotaMeter(count: quota.count, target: quota.target)
-                .accessibilityLabel("Quota progress")
+                .accessibilityLabel("Target progress")
                 .accessibilityValue("\(quota.count) of \(quota.target) \(quota.unit)")
             if let week { WeekRow(points: week, unit: metric.unit) }
         }

@@ -224,7 +224,7 @@ struct DashboardView: View {
                 Text(
                     win.metric == .contributions
                         ? "Achievement borders mark contribution goals reached on GitHub's calendar dates."
-                        : "Achievement borders mark \(win.metric?.unit ?? "PR") quotas on those dates in \(win.timeZoneID)."
+                        : "Achievement borders mark \(win.metric?.unit ?? "PR") targets reached on those dates in \(win.timeZoneID)."
                 )
             }
         }
@@ -515,7 +515,7 @@ private struct QuotaCard: View {
                     countLabel
                 }
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Daily slop quota").font(.headline)
+                    Text("Daily slop target").font(.headline)
                     Text("\(quota.unit.capitalizedFirst) today · \(quota.scopeLabel)")
                         .font(.callout)
                         .foregroundStyle(.secondary)

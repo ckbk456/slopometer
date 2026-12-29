@@ -51,7 +51,7 @@ struct ConfigurationMenu: View {
             Label(title, systemImage: "square.stack")
         }
         .help(
-            "Saved configurations: metric, repositories, chart, range, average, colors, and quota"
+            "Saved configurations: metric, repositories, chart, range, average, colors, and target"
         )
         .accessibilityLabel("Configuration: \(title)")
         .alert(
@@ -63,7 +63,7 @@ struct ConfigurationMenu: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             if naming == .save {
-                Text("Saves the metric, repositories, chart, range, average, colors, and quota.")
+                Text("Saves the metric, repositories, chart, range, average, colors, and target.")
             }
         }
         .confirmationDialog(

@@ -75,9 +75,9 @@ public struct QuotaProgress: Equatable, Sendable {
         coverageComplete = true
     }
 
-    /// "Daily slop quota: 3 / 5 authored PRs merged"
+    /// "Daily slop target: 3 / 5 authored PRs merged"
     public var headline: String {
-        "Daily slop quota: \(count) / \(target) \(metric.unit)"
+        "Daily slop target: \(count) / \(target) \(metric.unit)"
     }
 }
 
@@ -101,7 +101,7 @@ public struct QuotaCompletion: Equatable, Sendable {
         let key = Self.key(goal: goal, repositories: repositories, day: day)
         guard !announced.contains(key) else { return nil }
         return QuotaCompletion(
-            key: key, title: "Daily slop quota reached",
+            key: key, title: "Daily slop target reached",
             body: "\(quota.count) / \(quota.target) \(quota.unit) today, \(quota.scopeLabel).")
     }
 
@@ -139,10 +139,10 @@ public struct QuotaAchievement: Codable, Equatable, Sendable {
 
     public var detail: String {
         let datePolicy = metric == .contributions ? "GitHub calendar day" : timeZoneID
-        return "Quota reached · \(count) / \(target) \(metric?.unit ?? "PRs") · \(datePolicy)"
+        return "Target reached · \(count) / \(target) \(metric?.unit ?? "PRs") · \(datePolicy)"
     }
 
-    public var label: String { "Quota reached · \(count) / \(target)" }
+    public var label: String { "Target reached · \(count) / \(target)" }
 
     public func isToday(at date: Date) -> Bool {
         guard let zone = TimeZone(identifier: timeZoneID) else { return false }
