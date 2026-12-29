@@ -10,6 +10,7 @@ struct SettingsView: View {
     @FocusState private var focusedField: SettingsAnchor?
     @State private var login = ""
     @State private var addsToken = false
+    @State private var showsAdvanced = false
     @State private var loginItem = LoginItem()
     @State private var confirmsRemoval = false
     @State private var removes = false
@@ -25,6 +26,8 @@ struct SettingsView: View {
         }
         .onAppear {
             login = model.settings.login
+            // Never tucked away while write-capable tokens are allowed.
+            if model.allowsClassicTokens { showsAdvanced = true }
         }
         .sheet(isPresented: $addsToken) { AddTokenSheet().environment(model) }
         .sheet(isPresented: $removes) {
@@ -120,12 +123,11 @@ struct SettingsView: View {
                     }
                 }
                 .id(SettingsAnchor.token)
-                insecuSlopometer(bindable)
             } header: {
                 sectionHeader(
                     "Tokens",
                     caption:
-                        "Read-only fine-grained tokens unlock PR stats, PR goals, and repository filters."
+                        "Optional. Read-only fine-grained tokens add PR stats, PR goals, and repository filters."
                 )
             }
 
@@ -263,6 +265,12 @@ struct SettingsView: View {
                 LabeledContent("Commit", value: BuildInfo.commit)
                     .textSelection(.enabled)
             }
+
+            Section {
+                DisclosureGroup("Advanced", isExpanded: $showsAdvanced) {
+                    insecuSlopometer(bindable)
+                }
+            }
         }
         .formStyle(.grouped)
         // The window's translucent material shows around the sections.
@@ -357,7 +365,7 @@ struct SettingsView: View {
 
     private var accountDetail: String {
         if !model.accountLogin.isEmpty { return model.connectionLabel }
-        return model.hasToken ? "Checking your tokens…" : "Add a token, or enter a username below."
+        return model.hasToken ? "Checking your tokens…" : "Enter a username below."
     }
 
     @ViewBuilder
@@ -376,7 +384,8 @@ struct SettingsView: View {
 
     private var usernameCaption: String {
         guard model.hasToken else {
-            return "Reads the public contribution calendar. Add a token for PR stats."
+            return
+                "Reads the public contribution calendar. Private contributions count only if your GitHub profile shows them."
         }
         guard model.accountFromTokens else {
             return "The account comes from your tokens once GitHub confirms who owns them."
@@ -385,8 +394,9 @@ struct SettingsView: View {
             "Using @\(model.accountLogin) from \(model.accountSource). This username is used again if you remove every token."
     }
 
-    /// Opt-in for classic tokens, under the InsecuSlopometer™ headline so nobody turns it
-    /// on by accident. Classic tokens are listed with the others, marked Classic.
+    /// Opt-in for classic tokens, at the bottom of Settings under Advanced and the
+    /// InsecuSlopometer™ headline so nobody turns it on by accident. Classic tokens are
+    /// listed with the others, marked Classic.
     private func insecuSlopometer(_ bindable: Bindable<AppModel>) -> some View {
         let hasClassic = model.tokens.contains { $0.kind == .classic }
         return HStack(alignment: .center, spacing: 10) {
@@ -539,7 +549,7 @@ private struct AddTokenSheet: View {
         case .duplicate: message = "That token is already saved."
         case .classicNotAllowed:
             message =
-                "That's a classic token, which can also write. Use a fine-grained token, or allow classic tokens under InsecuSlopometer™."
+                "That's a classic token, which can also write. Use a fine-grained token instead."
         case .keychainFailed: message = "Couldn't save the token to Keychain."
         }
         token = ""

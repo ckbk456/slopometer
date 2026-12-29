@@ -18,7 +18,7 @@ Provider integration and daily goals are implemented. Human/provider gates below
 - [ ] Several tokens: add an account token and an organization-owned token; private org
       PRs appear once (not duplicated); removing or revoking one names it in the notice and
       marks counts as possibly low. An upgraded install keeps its earlier token as "Personal".
-- [ ] Classic token: refused with InsecuSlopometer™ off; accepted and labeled "Classic" when
+- [ ] Classic token: refused with InsecuSlopometer™ (Settings › Advanced) off; accepted and labeled "Classic" when
       on; the toggle cannot be turned off while a classic token is saved.
 - [ ] Repository checklist: lists synced repositories ticked by default; unticking one updates
       counts, quota, and widget; the last one cannot be unticked; "All repositories" restores all.

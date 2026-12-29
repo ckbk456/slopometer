@@ -274,3 +274,11 @@ cover persistence, delayed confirmation, metric and source separation, and theme
 compatibility; appearance, legibility, notifications, and public-account checks in the
 [desktop](testing/MANUAL%20TO-DO/desktop-and-appearance.md) and
 [measurements](testing/MANUAL%20TO-DO/measurements-and-sync.md) guides are pending.
+
+Contributions first (1.1.0): on the user's direction, contributions from a public username
+are the main product and PR tracking is an optional extra (SPEC, SCOPE, and README updated).
+New goals count contributions in either mode; saved goals are unchanged. Appearance previews
+use contributions, and the username caption says when private contributions count.
+InsecuSlopometer™ moved from Tokens to a collapsed Advanced group at the bottom of Settings,
+and a refused classic token no longer advertises it. GitHub sign-in stays deferred. Checks in
+the [desktop guide](testing/MANUAL%20TO-DO/desktop-and-appearance.md) are pending.

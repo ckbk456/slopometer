@@ -101,7 +101,7 @@ struct DashboardView: View {
                     Label(
                         "No account yet", systemImage: "person.crop.circle.badge.questionmark")
                 } description: {
-                    Text("Add a token, or enter a GitHub username to see its contributions.")
+                    Text("Enter a GitHub username to see its contributions.")
                 } actions: {
                     Button("Add Username") { openSettings(.account) }
                 }
