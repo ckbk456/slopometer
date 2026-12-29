@@ -433,10 +433,11 @@ macOS 27.0.1). The fix slices the layout's subviews with explicit `Range<Int>` v
       and a busy wallpaper the count, "Target reached", accent text, meter ticks, and 7-day
       tiles stay readable. If not, the backing comes back.
 
-## Glass widgets (1.1.0) — development build
+## Glass widgets (1.1.0)
 
-- [ ] macOS 26+, Icon & widget style Default: click the desktop. Every size keeps its theme
+- [x] macOS 26+, Icon & widget style Default: click the desktop. Every size keeps its theme
       colors and shows the wallpaper through glass, like Apple's Batteries widget.
+      (User-confirmed on a 1.1.0 Dev build, macOS 27.0.1, dark appearance.)
 - [ ] Over a bright, a busy, and a dark wallpaper, light and dark appearance: the count,
       captions, sync footer, and zero tiles stay readable.
 - [ ] Appearance forced to the opposite of the system's: readable text, and some of the
