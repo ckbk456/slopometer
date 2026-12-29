@@ -28,7 +28,8 @@ controlled. Agents must still inspect for separately running commands.
 | Development preparation: `make setup` | `Makefile` | 10s–3m | Low | Conditional; writes project and dependency caches; network |
 | Regenerate project: `make generate` | `project.yml`, `scripts/generate.sh` | <10s | No | Deterministic with XcodeGen 2.46.0; changes generated project |
 | Fetch exact dependencies: `make resolve` | `Package.swift`, `Package.resolved`, `Makefile` | 5s–3m | Low | Conditional on network/cache; cannot update locked versions |
-| Format check: `make lint` | `.swift-format`, `Tools/Package.swift`, `Makefile` | 1–3m cold, <10s warm | Cold only | Pinned swift-format 601.0.0 built from source; same result locally and in CI; no edits |
+| Format check: `make lint` | `.swift-format`, `Tools/Package.swift`, `Makefile` | 30s–3m cold, <15s warm | Cold only | Pinned swift-format 601.0.0 built from source in debug; same result locally and in CI; no edits |
+| Formatter binary: `make formatter` | `Tools/Package.swift`, `Makefile` | 30s–3m cold | Cold only | Writes `.build/tools/swift-format`, which CI caches and passes as `SWIFT_FORMAT`; not needed locally |
 | Format source: `make format` | `.swift-format`, `Tools/Package.swift`, `Makefile` | <10s warm | No | Mutates owned Swift files; implementation mode only |
 | Project drift check: `make generate-check` | `scripts/check_generated.sh` | <10s | No | Regenerates with XcodeGen 2.46.0 and fails if the committed project differs; CI installs the pinned, checksummed release |
 | Structural/doc checks: `make docs-check` | `scripts/check_structure.py` | <10s | No | Deterministic; reads links, configs, and lockfiles |
@@ -92,6 +93,8 @@ no scheduled update checks.
 - CI runs once per pull request and on pushes to `main`, using `macos-15` with
   Xcode 16.4, locked dependencies, and a pinned checkout action. It checks project
   drift, then runs the same gate. No signing, provider, UI, or release checks run there.
+  The built formatter is cached, keyed by its pins, the `Makefile`, and the workflow
+  file. GitHub drops caches unused for 7 days; the next run then rebuilds it.
 - If `xcode-select` points at Command Line Tools, export
   `DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`; `make doctor` says so.
 - Keep GUI and provider results in the [manual guides](../testing/MANUAL%20TO-DO/README.md).
