@@ -23,8 +23,7 @@ in the menu bar and on a desktop widget.
 🆓 Free and open source. 🙅 No sign-in. All it needs is a public GitHub username.
 
 > [!NOTE]
-> The name is a joke; the numbers should be precise. Slopometer does not detect
-> AI-written code, judge code quality, or turn a count into a productivity score.
+> Slopometer does judge your slop
 
 ## 🚀 Get sloppy
 
