@@ -555,9 +555,6 @@ private struct QuotaCard: View {
         }
         .padding(16)
         .glassCard(cornerRadius: 12)
-        .overlay {
-            if quota.achievement != nil { QuotaAchievementBorder() }
-        }
     }
 
     private var countLabel: some View {

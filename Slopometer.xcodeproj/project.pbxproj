@@ -31,6 +31,7 @@
 		7C8BA63C1586227964052FE0 /* QuotaNotifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = 992DE8FF42148204F4D7FFF9 /* QuotaNotifier.swift */; };
 		7EBE7DB20FD7AE21DB17C39C /* TimeZonePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A53669E1738A871E79E311 /* TimeZonePicker.swift */; };
 		8032311671336129941C55F8 /* Octicons-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = 0AA17FB0273F52A4536DAADD /* Octicons-LICENSE.txt */; };
+		867E3F0D18C269F05924F9A3 /* HostGlass.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53E33696634E8E3A733935A1 /* HostGlass.swift */; };
 		888E53BC5853E784F4857160 /* QuotaMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1FA4514AA2C3D0088573E5A6 /* QuotaMeter.swift */; };
 		96D91A4B6F09B3ADAC2F90E2 /* Updater.swift in Sources */ = {isa = PBXBuildFile; fileRef = E0B7BA809719E2DC775A199B /* Updater.swift */; };
 		9C3F41BB24455980D51207E8 /* SlopometerWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 9B1059BB2AB5A145DE46984F /* SlopometerWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
@@ -80,6 +81,7 @@
 		44DDBF9308A7EA23DC93648A /* InlineColorPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InlineColorPicker.swift; sourceTree = "<group>"; };
 		48D7AB6FD83CB9994313450C /* Sparkle-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Sparkle-LICENSE.txt"; sourceTree = "<group>"; };
 		4CE6ACBCDE098C02149B86A4 /* SCOPE.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = SCOPE.md; sourceTree = "<group>"; };
+		53E33696634E8E3A733935A1 /* HostGlass.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HostGlass.swift; sourceTree = "<group>"; };
 		59A53669E1738A871E79E311 /* TimeZonePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimeZonePicker.swift; sourceTree = "<group>"; };
 		5A483B753EAA80FAF20E259A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		60187E46C02AD8A49AD0BE80 /* AppearanceSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceSettings.swift; sourceTree = "<group>"; };
@@ -156,6 +158,7 @@
 		3CBB8302D1CD4232C41418D3 /* Widget */ = {
 			isa = PBXGroup;
 			children = (
+				53E33696634E8E3A733935A1 /* HostGlass.swift */,
 				C2A1C16357B72A82B74B9BD5 /* SlopometerWidget.swift */,
 			);
 			path = Widget;
@@ -350,6 +353,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				867E3F0D18C269F05924F9A3 /* HostGlass.swift in Sources */,
 				59F7189D91F09A7B448DDF29 /* QuotaMeter.swift in Sources */,
 				6B047609193F8335AD141E3C /* SlopChart.swift in Sources */,
 				A5A435FDED70B5F176AD5A20 /* SlopometerWidget.swift in Sources */,
@@ -545,6 +549,7 @@
 				PRODUCT_NAME = SlopometerWidget;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/Widget/SPI";
 			};
 			name = Debug;
 		};
@@ -564,6 +569,7 @@
 				PRODUCT_NAME = SlopometerWidget;
 				SDKROOT = macosx;
 				SKIP_INSTALL = YES;
+				SWIFT_INCLUDE_PATHS = "$(SRCROOT)/Widget/SPI";
 			};
 			name = Release;
 		};

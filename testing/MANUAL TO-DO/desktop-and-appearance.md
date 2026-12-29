@@ -371,10 +371,10 @@ macOS 27.0.1). The fix slices the layout's subviews with explicit `Range<Int>` v
   and custom themes. Counts stay legible beside the checkmarks; selection and today
   remain distinguishable. Tooltips/VoiceOver give the original earned target.
 - [ ] Add the Slopometer Dev widget in all three sizes. Confirm the quota headline's
-  border and completion label/checkmark, plus historical marks. Check tinted and
-  unfocused desktop rendering, and that the border does not clip at the edges.
+  completion label/checkmark, plus historical marks, with no frame around the whole
+  widget, menu panel, or quota card. Check tinted and unfocused desktop rendering.
 - [ ] Cross the goal timezone's midnight with the app closed: yesterday's widget
-  snapshot must not keep today's outer celebration. Reduce Motion needs no animation.
+  snapshot must not keep today's completion label. Reduce Motion needs no animation.
 
 
 ### Achievement color picker
@@ -432,3 +432,17 @@ macOS 27.0.1). The fix slices the layout's subviews with explicit `Range<Int>` v
 - [ ] Menu bar panel on macOS 26+: no gray backing, the system glass panel; over a bright
       and a busy wallpaper the count, "Target reached", accent text, meter ticks, and 7-day
       tiles stay readable. If not, the backing comes back.
+
+## Glass widgets (1.1.0)
+
+- [x] macOS 26+, Icon & widget style Default: click the desktop. Every size keeps its theme
+      colors and shows the wallpaper through glass, like Apple's Batteries widget.
+      (User-confirmed on a 1.1.0 Dev build, macOS 27.0.1, dark appearance.)
+- [ ] Over a bright, a busy, and a dark wallpaper, light and dark appearance: the count,
+      captions, sync footer, and zero tiles stay readable.
+- [ ] Appearance forced to the opposite of the system's: readable text, and some of the
+      desktop still shows through.
+- [ ] Focus another app, then try Clear and Tinted: the one-color rendering is unchanged.
+- [ ] Reduce Transparency and Increase Contrast stay legible.
+- [ ] A widget placed with 1.0.6 becomes glass after updating, without being re-added.
+- [ ] macOS 14 or 15: the widget loads with its earlier background.

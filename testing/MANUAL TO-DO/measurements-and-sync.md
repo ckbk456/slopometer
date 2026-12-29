@@ -70,9 +70,9 @@ Record actual account/permission coverage without exposing credential values.
 ## Daily achievements — development build
 
 - [ ] Set a reachable PR quota and Refresh with working tokens. Confirm the earned
-  target label, menu/card border, and today's checkmarked tile. Counts stay uncapped.
+  target label on the quota card and today's checkmarked tile. Counts stay uncapped.
 - [ ] Raise the target above today's count. The live progress changes while the
-  original achievement remains; quit/reopen and confirm it survives.
+  original achievement remains, now also as a label in the menu panel; quit/reopen and confirm it survives.
 - [ ] On the next day, change the target and confirm yesterday keeps its original
   win. A delayed sync uses yesterday's saved target when that day was observed.
 - [ ] Offline, failed tokens, incomplete results, or settings edits alone award no

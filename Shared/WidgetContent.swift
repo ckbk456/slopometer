@@ -24,15 +24,6 @@ struct WidgetContent: View {
                     .lineLimit(2).minimumScaleFactor(0.8)
             }
         }
-        .overlay {
-            if let achievement = snapshot?.quota?.achievement,
-                let panel = snapshot?.widget(size), panel.headline == .quota,
-                size == .small || !panel.metric.requiresToken || snapshot?.tier == .token,
-                achievement.isToday(at: now)
-            {
-                QuotaAchievementBorder(cornerRadius: 14).padding(-8)
-            }
-        }
     }
 
     private var content: some View {

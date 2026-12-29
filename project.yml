@@ -75,6 +75,7 @@ targets:
         excludes:
           - Info.plist
           - SlopometerWidget.entitlements
+          - SPI
       - Shared
     dependencies:
       - package: SlopometerCore
@@ -84,6 +85,8 @@ targets:
         PRODUCT_NAME: SlopometerWidget
         INFOPLIST_FILE: Widget/Info.plist
         CODE_SIGN_ENTITLEMENTS: Widget/SlopometerWidget.entitlements
+        # Declares WidgetKit's host glass preference; see docs/logic/sync.md.
+        SWIFT_INCLUDE_PATHS: $(SRCROOT)/Widget/SPI
         ENABLE_APP_SANDBOX: YES
         SKIP_INSTALL: YES
 schemes:

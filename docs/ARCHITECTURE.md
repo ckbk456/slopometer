@@ -8,7 +8,8 @@
   (`SavedConfiguration` in the core) are part of `DashboardSettings`; `ConfigurationMenu`
   switches them in the Activity tab and the menu bar panel, and manages them in the
   Activity tab. Applying one is a single settings change, so it syncs and rebuilds once.
-- `Widget/`: WidgetKit extension that only decodes the shared snapshot.
+- `Widget/`: WidgetKit extension that only decodes the shared snapshot. `Widget/SPI/`
+  declares the one private WidgetKit call it makes ([sync](logic/sync.md)).
 - `Shared/`: chart views and the widget content view, compiled into both the app and
   the widget so the Widgets tab previews exactly what the widget renders.
 - `Sources/SlopometerCore/`: calendar days, PR measurement, quota, GitHub client,
