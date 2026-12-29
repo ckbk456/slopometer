@@ -109,8 +109,8 @@ Display last successful sync and incomplete coverage alongside cached data.
 - Views share the same scope and data completeness policy, and every surface
   reads a metric's counts from the same daily series.
 - Each widget size has its own settings, with a live preview, in the app
-  window's Widgets tab, and does not follow the Activity tab's metric or view. Every size chooses its headline (the daily
-  target when one is active, else today's count) and its metric. Small shows the
+  window's Widgets tab, and does not follow the Activity tab's metric or view. Every size chooses its metric and its headline (the daily
+  target when the active goal counts that metric, else today's count of that metric), so one widget never mixes two metrics. Small shows the
   headline only; medium shows the last 7 days as daily tiles; large chooses grid
   (a calendar of the last 5 weeks, one tile per day) or columns/line (last 30 or 90 days). Each window is labeled.
   Widgets omit the moving average, which stays in the app window.

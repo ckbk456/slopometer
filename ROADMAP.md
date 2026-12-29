@@ -285,6 +285,12 @@ says "target" instead of "quota"; code and stored names are unchanged. GitHub si
 deferred. Checks in
 the [desktop guide](testing/MANUAL%20TO-DO/desktop-and-appearance.md) are pending.
 
+One metric per widget (1.1.1): a widget set to Contributions kept showing a PR goal's count,
+target, and "Target reached" above its contributions chart. A widget now shows the target only
+when the goal counts its metric, else today's count of its own metric (SPEC updated on the
+user's direction). The Widgets tab explains it. The check in the
+[desktop guide](testing/MANUAL%20TO-DO/desktop-and-appearance.md) is pending.
+
 Target reached label (1.1.1): widgets and the target card repeated the count saved when the
 target was first confirmed ("Target reached · 20 / 10") beside a live count that had moved
 on. The label now only says "Target reached", the target card no longer says it twice, and

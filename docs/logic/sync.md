@@ -127,8 +127,10 @@ same snapshot the widget reads. Each entry holds its headline choice, metric, vi
 count, and a fixed window cut from the same daily series as `points` (history always
 spans at least `WidgetSettings.minimumHistoryDays`, 90 days), without averages. Small shows
 the headline and the sync time; medium shows a 7-day tile strip; large shows a calendar
-grid of the last 5 weeks, or the last 30 or 90 days as columns or line. A quota headline falls back to today's count when no quota is
-active. The widget distinguishes no readable snapshot ("No data yet"), no username, and
+grid of the last 5 weeks, or the last 30 or 90 days as columns or line. A quota headline falls back to today's count of
+the widget's own metric when no quota is active or the goal counts another metric
+(`DashboardSnapshot.quota(for:)`, 1.1.1), so a widget never pairs one metric's target with
+another's chart. The Widgets tab says so when they differ. The widget distinguishes no readable snapshot ("No data yet"), no username, and
 a size whose PR metric has no usable token. Settings saved before widget settings
 existed decode with every size following the saved dashboard metric and view.
 The large calendar grid has a column per weekday, starting from the locale's first
@@ -390,8 +392,7 @@ The former PR annotations on Contributions were a bug: they are removed. A contr
 goal works in username-only mode using the successfully refreshed public calendar, or
 in token mode using the API calendar. Its quota card shows the source and account-wide
 total without PR evidence controls. Missing today means no quota count yet and a notice;
-known zero remains zero. A small widget with a quota headline can show a contribution
-goal even if its unused chart metric is a token-only PR metric.
+known zero remains zero. A widget shows the goal only when it counts the widget's metric.
 
 Settings now groups the enable switch, Counts (all three metrics), Daily target,
 Notify when reached, and PR repositories under Daily goal, with compact (?) guidance.

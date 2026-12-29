@@ -206,6 +206,12 @@ public struct DashboardSnapshot: Codable, Equatable, Sendable {
 
     public func widget(_ size: WidgetSize) -> Widget? { widgets.first { $0.size == size } }
 
+    /// The target a widget shows: only a goal that counts the widget's own metric, so one
+    /// widget never mixes two. Otherwise its headline is today's count.
+    public func quota(for widget: Widget) -> Quota? {
+        widget.headline == .quota && quota?.unit == widget.unit ? quota : nil
+    }
+
     public static let placeholder = DashboardSnapshot(
         generatedAt: Date(), login: "", tier: .notConfigured, metric: .contributions,
         chartStyle: .grid, rangeDays: 30, averageWindow: 0, sourceLabel: "Not configured",

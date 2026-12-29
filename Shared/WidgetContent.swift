@@ -31,9 +31,7 @@ struct WidgetContent: View {
             if let snapshot, snapshot.tier != .notConfigured,
                 let panel = snapshot.widget(size)
             {
-                if panel.metric.requiresToken, snapshot.tier != .token,
-                    !(size == .small && panel.headline == .quota && snapshot.quota != nil)
-                {
+                if panel.metric.requiresToken, snapshot.tier != .token {
                     message(
                         "\(panel.metric.title) needs a GitHub token",
                         detail: "Add one in Settings, or show Contributions instead."
@@ -71,7 +69,7 @@ struct WidgetContent: View {
     private func measured(_ snapshot: DashboardSnapshot, _ panel: DashboardSnapshot.Widget)
         -> some View
     {
-        let quota = panel.headline == .quota ? snapshot.quota : nil
+        let quota = snapshot.quota(for: panel)
         switch size {
         case .small:
             VStack(alignment: .leading, spacing: 8) {
@@ -86,13 +84,13 @@ struct WidgetContent: View {
                 compactHeadline(quota, panel)
                 Spacer(minLength: 0)
                 WeekStrip(points: panel.points, unit: panel.unit)
-                footer(snapshot, quota, panel)
+                footer(snapshot, panel)
             }
         case .large:
             VStack(alignment: .leading, spacing: 10) {
                 headline(quota, panel)
                 largeChart(panel)
-                footer(snapshot, quota, panel)
+                footer(snapshot, panel)
             }
         }
     }
@@ -185,21 +183,15 @@ struct WidgetContent: View {
 
     /// Changing text on the left, the constant window label on the right, so the age's
     /// width never shifts anything. The age is fixed-width hours:minutes, not a ticking
-    /// relative string. Names the chart's metric when it differs from the quota.
-    private func footer(
-        _ snapshot: DashboardSnapshot, _ quota: DashboardSnapshot.Quota?,
-        _ panel: DashboardSnapshot.Widget
-    ) -> some View {
-        let window = panel.windowLabel
-        let label =
-            quota.map { $0.unit != panel.unit } == true
-            ? "\(panel.metric.title), \(window.prefix(1).lowercased() + window.dropFirst())"
-            : window
-        return HStack(spacing: 8) {
+    /// relative string.
+    private func footer(_ snapshot: DashboardSnapshot, _ panel: DashboardSnapshot.Widget)
+        -> some View
+    {
+        HStack(spacing: 8) {
             Text(SyncAgeLabel.text(synced: snapshot.lastSuccessfulSync, now: now))
                 .monospacedDigit()
             Spacer(minLength: 8)
-            Text(label).layoutPriority(1)
+            Text(panel.windowLabel).layoutPriority(1)
         }
         .font(.caption2)
         .foregroundStyle(.secondary)

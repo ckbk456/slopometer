@@ -40,18 +40,23 @@ struct WidgetsView: View {
             Picker("Headline", selection: panel.headline) {
                 ForEach(WidgetHeadline.allCases) { Text($0.title).tag($0) }
             }
-            if panel.wrappedValue.headline == .quota, model.snapshot.quota == nil {
-                Text(
-                    "No daily goal count is available, so this shows today's count. Configure your goal in Settings."
-                )
-                .font(.caption).foregroundStyle(.secondary)
-            }
-            Picker(size == .small ? "Count" : "Metric", selection: panel.metric) {
-                ForEach(Metric.allCases) { Text($0.title).tag($0) }
-            }
-            if size == .small {
-                Text("Used when the headline is today's count.")
+            if panel.wrappedValue.headline == .quota {
+                if let quota = model.snapshot.quota {
+                    if quota.unit != panel.wrappedValue.metric.unit {
+                        Text(
+                            "Your daily goal counts \(quota.unit), so this shows today's count without a target. To show the target, choose the same metric here and in Settings › Daily goal."
+                        )
+                        .font(.caption).foregroundStyle(.secondary)
+                    }
+                } else {
+                    Text(
+                        "No daily goal count is available, so this shows today's count. Configure your goal in Settings."
+                    )
                     .font(.caption).foregroundStyle(.secondary)
+                }
+            }
+            Picker("Metric", selection: panel.metric) {
+                ForEach(Metric.allCases) { Text($0.title).tag($0) }
             }
             if panel.wrappedValue.metric.requiresToken, !model.tokenUsable {
                 Text(
