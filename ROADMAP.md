@@ -258,7 +258,7 @@ tests cover `MeasurementCache.eraseAll()`. The checks in the
 Daily goals and achievements (1.1.0): each day that reaches its goal keeps the target it
 was earned against, so later target changes never erase a win. A confirmed sync records
 the target and count; unknown or incomplete data and days without a recorded target stay
-unmarked. Earned days get a border and checkmark on the quota card, menu bar panel,
+unmarked. Earned days get a checkmark, and a border on day tiles, in the menu bar panel,
 widgets, and Activity charts (only for the chart's own metric), with the target in
 accessible labels. The achievement color defaults to the system light/dark foreground and
 can be customized per palette; saved themes, configurations, and widget snapshots keep it.

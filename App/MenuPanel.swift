@@ -44,11 +44,6 @@ struct MenuPanel: View {
         }
         .frame(width: density.pick(300, 280))
         .background { PanelBacking() }
-        .overlay {
-            if snapshot.quota?.achievement != nil {
-                QuotaAchievementBorder(cornerRadius: 12)
-            }
-        }
     }
 
     // MARK: Headline
@@ -99,7 +94,8 @@ struct MenuPanel: View {
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(quota.headline)
             .accessibilityValue(statusText(quota))
-            if let achievement = quota.achievement {
+            // "Target reached" already says it, unless the target was raised after the win.
+            if let achievement = quota.achievement, !quota.isReached {
                 QuotaAchievementLabel(achievement: achievement)
             }
             QuotaMeter(count: quota.count, target: quota.target)

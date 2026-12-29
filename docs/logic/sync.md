@@ -363,7 +363,7 @@ configurations, and the widget snapshot. Tinted widgets keep system monochrome.
 Tiles and charts use one badge view with contrasting checkmark ink. The custom
 color is used directly for borders and badge fills; completion text derives a
 readable version on the background. The sample preview includes earned days and
-a completed-quota label and border in both appearances.
+a completed-quota label in both appearances.
 
 The new swatch uses the same local popover, hue/saturation/brightness/hex picker,
 `releaseWindowFocus()` safeguard, draft debounce, and commit-on-leave behavior as

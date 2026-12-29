@@ -371,10 +371,10 @@ macOS 27.0.1). The fix slices the layout's subviews with explicit `Range<Int>` v
   and custom themes. Counts stay legible beside the checkmarks; selection and today
   remain distinguishable. Tooltips/VoiceOver give the original earned target.
 - [ ] Add the Slopometer Dev widget in all three sizes. Confirm the quota headline's
-  border and completion label/checkmark, plus historical marks. Check tinted and
-  unfocused desktop rendering, and that the border does not clip at the edges.
+  completion label/checkmark, plus historical marks, with no frame around the whole
+  widget, menu panel, or quota card. Check tinted and unfocused desktop rendering.
 - [ ] Cross the goal timezone's midnight with the app closed: yesterday's widget
-  snapshot must not keep today's outer celebration. Reduce Motion needs no animation.
+  snapshot must not keep today's completion label. Reduce Motion needs no animation.
 
 
 ### Achievement color picker

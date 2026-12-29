@@ -873,8 +873,6 @@ private struct ThemePreview: View {
             .frame(height: 54)
             QuotaMeter(count: 3, target: 5, height: 8)
             QuotaAchievementLabel(achievement: Sample.achievement)
-                .padding(6)
-                .overlay { QuotaAchievementBorder(cornerRadius: 6) }
         }
         .foregroundStyle(.primary)
         .padding(10)

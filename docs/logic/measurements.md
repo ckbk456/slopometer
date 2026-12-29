@@ -76,11 +76,13 @@ public and API calendars shows only that source's wins, preserving the other his
 
 The snapshot carries optional achievements on each chart point and on today's
 quota. Older snapshots decode without them. Menu tiles, widget tiles, heatmaps,
-and column/line charts show checkmarks. Today's menu panel, quota card, and quota
-widgets gain a system-colored border and an earned-target label. An optional
+and column/line charts show checkmarks, and earned tiles a system-colored border. The
+quota card and quota widgets gain an earned-target label or checkmark; the menu panel
+shows it only once a raised target hides "Target reached". No border frames a whole
+widget, panel, or card. An optional
 per-appearance theme color customizes achievement borders and badges. Tooltips and VoiceOver
-name the original target. No animation is required; the widget stops showing the
-outer celebration after midnight in the achievement's timezone.
+name the original target. No animation is required; the widget stops showing
+the label or checkmark after midnight in the achievement's timezone.
 
 Core regression checks live in `QuotaCompletionTests.swift`. Native rendering,
 widget placement, and VoiceOver remain human checks.
