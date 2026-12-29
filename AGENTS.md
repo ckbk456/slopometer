@@ -69,5 +69,12 @@
 - For batches: scoped concerns, dependency audit, per-concern checks, combined-tree
   validation, explicit merge authority, then a post-merge checkpoint. A checkpoint
   is not permission to merge every open PR.
+- When a merge is authorized, how long to wait depends on the change:
+  - Markdown only: CI does not run; run `make docs-check` locally.
+  - App wording only: run `make validate` on the Mac, then merge without waiting. CI
+    still runs and must be green before anything is published.
+  - Anything else: wait for CI.
+  - Never skip CI for wording in Swift files: tests assert it, and CI is the only build
+    on Xcode 16.4.
 - Handoff must distinguish implemented, locally validated, CI passed, manually
   verified, published, merged, and released. Report active processes and unrun gates.
