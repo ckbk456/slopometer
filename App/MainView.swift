@@ -171,7 +171,7 @@ struct DashboardView: View {
         VStack(alignment: .leading, spacing: density.pick(12, 8)) {
             HStack(spacing: 12) {
                 Picker("Metric", selection: settings.metric) {
-                    ForEach(Metric.allCases) { Text($0.title).tag($0) }
+                    MetricOptions(tokenUsable: model.tokenUsable)
                 }
                 .pickerStyle(.segmented)
                 .labelsHidden()
@@ -523,7 +523,8 @@ private struct QuotaCard: View {
                 Spacer()
                 status
             }
-            if let achievement = quota.achievement {
+            // The status already says it, unless the target was raised after the win.
+            if let achievement = quota.achievement, !quota.isReached {
                 QuotaAchievementLabel(achievement: achievement)
             }
             QuotaMeter(count: quota.count, target: quota.target)
@@ -705,4 +706,18 @@ enum TokenGuide {
 
 extension String {
     var capitalizedFirst: String { prefix(1).uppercased() + dropFirst() }
+}
+
+/// The metrics a picker offers. PR metrics are grayed out without a usable token, because
+/// only Contributions can be read from a public username. `disabled` has no effect on
+/// picker options, so this needs `selectionDisabled`.
+struct MetricOptions: View {
+    let tokenUsable: Bool
+
+    var body: some View {
+        ForEach(Metric.allCases) { metric in
+            Text(metric.title).tag(metric)
+                .selectionDisabled(metric.requiresToken && !tokenUsable)
+        }
+    }
 }

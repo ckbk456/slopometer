@@ -189,6 +189,34 @@ struct SnapshotTests {
         #expect(large.todayCount == 1)
     }
 
+    @Test func widgetsShowATargetOnlyForTheirOwnMetric() throws {
+        let cache = try MeasurementCache()
+        try cache.replaceCalendar([day("2026-10-16"): 57], source: .graphQL, at: now)
+        try cache.replacePullRequests(
+            [pr("a", created: "2026-10-16T02:00:00Z", merged: "2026-10-16T03:00:00Z")],
+            coveringFrom: date("2025-09-01T00:00:00Z"), incomplete: false, at: now)
+        var configured = settings(.prsMerged)
+        configured.goal = Goal(metric: .prsMerged, target: 10)
+        configured.widgets.small = WidgetPanelSettings(headline: .quota, metric: .prsMerged)
+        configured.widgets.medium = WidgetPanelSettings(headline: .today, metric: .prsMerged)
+        configured.widgets.large = WidgetPanelSettings(headline: .quota, metric: .contributions)
+        func build() throws -> DashboardSnapshot {
+            try SnapshotBuilder.build(
+                settings: configured, cache: cache, tokenUsable: true, problems: [], now: now)
+        }
+        var snapshot = try build()
+        let quota = try #require(snapshot.quota)
+        #expect(snapshot.quota(for: try #require(snapshot.widget(.small))) == quota)
+        #expect(snapshot.quota(for: try #require(snapshot.widget(.medium))) == nil)
+        let large = try #require(snapshot.widget(.large))
+        #expect(snapshot.quota(for: large) == nil)
+        #expect(large.todayCount == 57)
+        configured.goal = Goal(metric: .contributions, target: 10)
+        snapshot = try build()
+        #expect(snapshot.quota(for: try #require(snapshot.widget(.small))) == nil)
+        #expect(snapshot.quota(for: try #require(snapshot.widget(.large)))?.count == 57)
+    }
+
     @Test func missingWidgetSettingsUseTheDefaults() throws {
         let saved = Data(
             #"{"login":"me","metric":"prsOpened","chartStyle":"columns","rangeDays":30,"averageWindow":0,"timeZoneID":"Asia/Bangkok","repositories":[]}"#

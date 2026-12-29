@@ -139,10 +139,11 @@ public struct QuotaAchievement: Codable, Equatable, Sendable {
 
     public var detail: String {
         let datePolicy = metric == .contributions ? "GitHub calendar day" : timeZoneID
-        return "Target reached · \(count) / \(target) \(metric?.unit ?? "PRs") · \(datePolicy)"
+        return "Target of \(target) \(metric?.unit ?? "PRs") reached · \(datePolicy)"
     }
 
-    public var label: String { "Target reached · \(count) / \(target)" }
+    /// Never shows `count`: it stays at the confirming sync while the live count moves on.
+    public var label: String { "Target reached" }
 
     public func isToday(at date: Date) -> Bool {
         guard let zone = TimeZone(identifier: timeZoneID) else { return false }

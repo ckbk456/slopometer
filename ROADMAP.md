@@ -284,3 +284,22 @@ and a refused classic token no longer advertises it. Visible wording
 says "target" instead of "quota"; code and stored names are unchanged. GitHub sign-in stays
 deferred. Checks in
 the [desktop guide](testing/MANUAL%20TO-DO/desktop-and-appearance.md) are pending.
+
+One metric per widget (1.1.1): a widget set to Contributions kept showing a PR goal's count,
+target, and "Target reached" above its contributions chart. A widget now shows the target only
+when the goal counts its metric, else today's count of its own metric (SPEC updated on the
+user's direction). The Widgets tab explains it. The check in the
+[desktop guide](testing/MANUAL%20TO-DO/desktop-and-appearance.md) is pending.
+
+PR options without a token (1.1.1): the Activity and Widgets pickers offered PR metrics with
+only a username, and the Daily goal picker's options looked restricted but could still be
+chosen, because SwiftUI ignores `disabled` on picker options. All three now gray them out
+(SPEC updated on the user's direction). A PR choice kept from before is not changed; it says
+it needs a token. The check in the
+[desktop guide](testing/MANUAL%20TO-DO/desktop-and-appearance.md) is pending.
+
+Target reached label (1.1.1): widgets and the target card repeated the count saved when the
+target was first confirmed ("Target reached · 20 / 10") beside a live count that had moved
+on. The label now only says "Target reached", the target card no longer says it twice, and
+chart tooltips name the target without the saved count. Stored wins are unchanged. The check
+in the [measurements guide](testing/MANUAL%20TO-DO/measurements-and-sync.md) is pending.

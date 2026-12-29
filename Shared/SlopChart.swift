@@ -358,7 +358,7 @@ enum HeatmapLabel {
     static func describe(_ point: DashboardSnapshot.Point, unit: String) -> String {
         let date = point.day.start(in: .current).formatted(date: .abbreviated, time: .omitted)
         let value = point.count.map { "\($0) \(unit)" } ?? "unknown"
-        let achievement = point.achievement.map { "; \($0.detail) when confirmed" } ?? ""
+        let achievement = point.achievement.map { "; \($0.detail)" } ?? ""
         return
             "\(date): \(value)\(point.isIncomplete ? " so far (today, incomplete)" : "")\(achievement)"
     }
