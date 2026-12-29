@@ -23,7 +23,8 @@ in the menu bar and on a desktop widget.
 🆓 Free and open source. 🙅 No sign-in. All it needs is a public GitHub username.
 
 > [!NOTE]
-> Slopometer does judge your slop
+> Slopometer does not judge your slop
+> It does judge how productive you are though
 
 ## 🚀 Get sloppy
 
