@@ -861,14 +861,14 @@ private struct ThemePreview: View {
             HStack(spacing: 3) {
                 ForEach(Sample.week) { point in
                     DayTile(
-                        point: point, busiest: Sample.weekBusiest, unit: "authored PRs merged",
+                        point: point, busiest: Sample.weekBusiest, unit: "contributions",
                         textStyle: .caption2
                     )
                     .frame(height: 22)
                 }
             }
             SlopChart(
-                points: Sample.month, style: .columns, unit: "authored PRs merged", compact: true
+                points: Sample.month, style: .columns, unit: "contributions", compact: true
             )
             .frame(height: 54)
             QuotaMeter(count: 3, target: 5, height: 8)
@@ -885,7 +885,8 @@ private struct ThemePreview: View {
 /// Fixed sample counts for the preview, so it looks the same for everyone.
 private enum Sample {
     static let achievement = QuotaAchievement(
-        day: CalendarDay(year: 2026, month: 1, day: 10)!, target: 5, count: 6, timeZoneID: "UTC")
+        day: CalendarDay(year: 2026, month: 1, day: 10)!, target: 5, count: 6, timeZoneID: "UTC",
+        metric: .contributions)
     static let weekBusiest = 6
     static let week = points(Array(0...6), averages: false)
     static let month = points(
@@ -902,7 +903,7 @@ private enum Sample {
                 achievement: counts[index] >= 5
                     ? QuotaAchievement(
                         day: start.adding(days: index), target: 5,
-                        count: counts[index], timeZoneID: "UTC") : nil)
+                        count: counts[index], timeZoneID: "UTC", metric: .contributions) : nil)
         }
     }
 }

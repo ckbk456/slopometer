@@ -1,7 +1,8 @@
 # Slopometer specification
 
 Status: product contract, revised 2026-10-29 to include contribution daily goals
-with a public username, alongside token-backed PR goals. Features below are requirements unless
+with a public username, alongside token-backed PR goals, and 2026-12-29 to put
+contributions first and PR tracking second. Features below are requirements unless
 explicitly marked implemented; see [SCOPE](SCOPE.md) and [ROADMAP](ROADMAP.md).
 
 ## Purpose and voice
@@ -10,6 +11,11 @@ Slopometer is a personal, native macOS dashboard for measuring one GitHub
 account's activity. It is purely a slop-measuring instrument. "Slop" is playful
 product language for the counted activity, not an assessment of its authorship
 or quality.
+
+Contributions from a public username are the main product; PR tracking with a token is
+an optional extra. Product copy leads with contributions and names PRs only where a PR
+metric is chosen or a token is discussed. Say "contributions", never "commits": GitHub's
+total also counts PRs, issues, reviews, and more, and cannot be split.
 
 Use restrained instrument-like presentation with occasional labels such as
 "Daily slop quota." Always expose the real unit: contributions, PRs opened, or
@@ -59,7 +65,8 @@ before asking for one:
   token that fails is reported by name and marks PR coverage incomplete. Say
   plainly that an account-owned token cannot see an organization's private repositories.
 - Classic tokens cannot be limited to read-only. They are refused unless the person
-  opts in to **InsecuSlopometer™**, which explains that the `repo` scope grants
+  opts in to **InsecuSlopometer™**, kept in a collapsed Advanced section at the bottom of
+  Settings and never suggested elsewhere, which explains that the `repo` scope grants
   write access. Classic tokens are labeled as such while saved.
 - Removing the token returns to the username-only tier and hides PR data that
   can no longer be refreshed rather than presenting it as current.
@@ -121,8 +128,8 @@ positive integer target. Contributions work with a public username or a token;
 PR goals require a usable token and use all readable repositories or the selected
 repository filter, with dates bucketed in the selected timezone. The Settings
 section keeps token-only options visible but disabled without a usable token.
-New goals default to Contributions in username-only mode and authored PRs merged
-in token mode. Goals are personal targets and never assess code quality.
+New goals default to Contributions in either mode. Goals are personal targets and never
+assess code quality.
 
 Contribution goals use the account-wide provider calendar total for today's date
 label in the selected timezone. Never filter or re-bucket those counts. A missing
@@ -131,7 +138,7 @@ expose totals rather than an invented list of individual events. Public and API
 calendars can label activity on different dates, so their earned histories are
 kept separately and shown only with the matching source.
 
-Show "Daily slop quota: 3 / 5 authored PRs merged" (or contributions) with unit and
+Show "Daily slop quota: 3 / 5 contributions" (or the PR metric) with unit and
 scope. Progress may exceed the target. Clicking a PR goal's count reveals its exact
 PR evidence. Today changes at calendar midnight in the selected timezone; target
 edits apply immediately without altering raw events. Historical achievements keep

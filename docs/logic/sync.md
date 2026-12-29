@@ -291,12 +291,15 @@ Owners: `App/MainView.swift`, `App/SettingsView.swift`, `App/Glass.swift`.
   "Belongs to @x, not counted", "Rejected by GitHub, not counted", "Not checked: …", or
   "Checking…") with Remove, then one Add Token… button, the creation link, and a `?`.
   Add Token… opens a sheet with Name and Token fields; the kind follows the prefix, and a
-  classic token is refused unless InsecuSlopometer™ is on. Asking for the token section
+  classic token is refused unless InsecuSlopometer™ is on; the refusal suggests a
+  fine-grained token and does not mention the opt-in. Asking for the token section
   from the dashboard with no token saved opens the sheet. The username is editable only
   without tokens; with tokens it is grayed out and says "Using @x from your fine-grained
-  tokens". **InsecuSlopometer™** is the last row of Tokens: its name, a one-line caption,
-  a `?`, and the "Allow classic tokens" switch on the right, disabled while classic tokens
-  are saved.
+  tokens". Without tokens, the caption under it says private contributions count only if the
+  GitHub profile shows them. **Advanced**, a collapsed group at the very bottom below
+  About, holds the **InsecuSlopometer™** row (1.1.0; before that it ended Tokens): its name,
+  a one-line caption, a `?`, and the "Allow classic tokens" switch on the right, disabled
+  while classic tokens are saved. Advanced opens expanded while that switch is on.
   Longer guidance (token setup, organizations, account rule, public-profile limits,
   classic-token write access, timezone day labels) sits behind `?` popovers.
 - The Activity header's connection badge shows the connection wording. Clicking it opens a

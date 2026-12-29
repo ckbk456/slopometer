@@ -5,7 +5,8 @@ public struct Goal: Codable, Equatable, Sendable {
     public var metric: Metric
     public var target: Int
 
-    public init(metric: Metric = .prsMerged, target: Int = 3) {
+    /// Contributions need only a public username, so new goals start there.
+    public init(metric: Metric = .contributions, target: Int = 3) {
         self.metric = metric
         self.target = target
     }

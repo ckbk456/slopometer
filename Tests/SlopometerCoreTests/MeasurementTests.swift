@@ -138,6 +138,7 @@ struct QuotaTests {
 
     @Test func goalsAcceptAllMetricsWithPositiveTargets() {
         #expect(Goal(metric: .contributions, target: 3).isValid)
+        #expect(!Goal().metric.requiresToken)
         #expect(!Goal(metric: .prsMerged, target: 0).isValid)
         #expect(Goal(metric: .prsOpened, target: 1).isValid)
     }

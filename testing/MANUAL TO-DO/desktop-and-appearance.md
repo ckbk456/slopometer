@@ -11,8 +11,8 @@
 - [ ] Without a token, PRs opened / Authored PRs merged show the token explanation; Add
       Token opens Settings scrolled to the token field. Rejected or mismatched tokens show
       their own wording.
-- [ ] Settings order: Username, Tokens (InsecuSlopometer™ last; see 0.9.0 below), Daily
-      goal, Timezone, Appearance, General, and About. Contributions can be selected
+- [ ] Settings order: Username, Tokens (see 0.9.0 below), Daily goal, Timezone, Appearance,
+      General, Updates, Uninstall, About, and a collapsed Advanced (1.1.0). Contributions can be selected
       without a token; PR choices and PR repositories are disabled. Counts and Daily
       target stay visible but disabled while the goal is off. Re-enabling restores
       the target and metric, except an unavailable parked PR goal uses Contributions.
@@ -36,7 +36,7 @@
 - [ ] Each GitHub connections tier shows a one-line caption and a `?` button; each `?`
       (and the Timezone `?`) opens readable guidance, closes with Esc or a click outside,
       and is announced by VoiceOver as "About …". The fine-grained token link stays visible.
-- [ ] Tier 3 reads InsecuSlopometer™; "Allow classic tokens" keeps its orange tint, is
+- [ ] Advanced holds InsecuSlopometer™; "Allow classic tokens" keeps its orange tint, is
       disabled while classic tokens are saved, and shows its note.
 - [ ] Resize the window from 640×540 to full-screen height: columns and line charts fill
       the height smoothly without jitter; the grid grows with square cells and never
@@ -52,10 +52,11 @@
 - [ ] Settings shows no numbered markers and no GitHub heading. Username comes first: a row
       with the account's initial, @account, the connection wording, and sync status, then
       the username field. Tokens: one row per token (name, Fine-grained/Classic chip,
-      standing line, Remove), then Add Token…, the creation link, and `?`, then the
-      InsecuSlopometer™ row with its switch on the right.
+      standing line, Remove), then Add Token…, the creation link, and `?`.
+      InsecuSlopometer™ is no longer here (1.1.0).
 - [ ] Add Token… opens a sheet focused on the token field; Esc cancels; an empty token
-      disables Add Token; a classic token with InsecuSlopometer™ off shows the refusal; a
+      disables Add Token; a classic token with InsecuSlopometer™ off shows the refusal, which
+      suggests a fine-grained token and does not name InsecuSlopometer™; a
       duplicate says it is already saved. The token value never appears afterwards.
 - [ ] Without a token, the dashboard's Add Token opens Settings with the sheet; with tokens,
       Review Tokens scrolls to the token list. Add Username focuses the username field.
@@ -446,3 +447,15 @@ macOS 27.0.1). The fix slices the layout's subviews with explicit `Range<Int>` v
 - [ ] Reduce Transparency and Increase Contrast stay legible.
 - [ ] A widget placed with 1.0.6 becomes glass after updating, without being re-added.
 - [ ] macOS 14 or 15: the widget loads with its earlier background.
+
+## Contributions first (1.1.0): pending
+
+- [ ] Fresh install: Settings has no classic-token wording until Advanced, at the very
+      bottom, is opened. Opening and closing Advanced works by mouse, keyboard, and VoiceOver.
+- [ ] Upgrade with a classic token saved: the token still counts and reads "Classic",
+      Advanced opens expanded, and the switch is on and disabled.
+- [ ] Turning on the daily goal for the first time, with or without a token, counts
+      Contributions. An existing PR goal keeps its metric and target after updating.
+- [ ] Without a token, the username caption says private contributions count only if the
+      GitHub profile shows them, and is not cut off at the minimum window width.
+- [ ] Appearance previews and their tooltips say contributions, not PRs.

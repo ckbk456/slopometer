@@ -3,21 +3,24 @@
 **Your daily slop, quantified.**
 
 A native Mac instrument for measuring one GitHub account's activity:
-contribution grids, columns, trend lines, moving averages, and daily
-pull-request quotas, on a desktop widget and in the menu bar.
+contribution grids, columns, trend lines, moving averages, and a daily
+contribution goal, on a desktop widget and in the menu bar. All it needs is a
+public username.
 
 Slopometer counts the activity you select. The name is a joke; the numbers
 should be precise. It does not detect AI-written code, judge code quality, or
-turn a PR count into a productivity score.
+turn a count into a productivity score.
 
 ## Current status
 
 MVP for testing. Slopometer runs from the menu bar (no Dock icon), syncs one
 GitHub account, and shows a dashboard window and a desktop widget.
 
-- **Username only:** the account's contribution calendar from its public profile.
+- **Username only:** the account's contribution calendar from its public profile, and a
+  daily contribution goal. GitHub's total covers commits, PRs, issues, reviews, and more;
+  private contributions count only if the profile shows them.
 - **Optional read-only tokens:** official calendar, PRs opened, authored PRs merged,
-  the exact PRs behind each count, a repository filter, and a daily PR quota. Add one
+  the exact PRs behind each count, a repository filter, and daily PR goals. Add one
   token per organization to include its private repositories.
 
 Grid, column, and line views; 30/90/365-day ranges; 7/30-day averages. Color themes:
