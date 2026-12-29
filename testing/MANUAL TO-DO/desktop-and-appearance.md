@@ -311,6 +311,11 @@ checks below were not separately reported and remain pending.
 - [ ] No token (1.1.1): with only a username, PRs opened and Authored PRs merged are grayed out
       and cannot be chosen in the Activity, Widgets, and Daily goal metric pickers. A PR goal or widget
       kept from before says it needs a token, and Contributions can still be chosen.
+- [ ] Calm notes (1.1.2): with only a username and a contributions goal, the menu bar panel shows
+      no notes. With a PR goal it shows one gray "Daily goal paused: PRs need a token" row; Change
+      opens Daily goal in Settings with the window closed, open on Activity, and already on
+      Settings. The same note and button appear in Activity. Going offline and pressing Refresh
+      still shows an amber triangle.
 - [ ] Widget and goal metrics (1.1.1): with a PR goal and the Daily target headline, set a size
       to Contributions. It shows "contributions today so far" with no target, meter, or "Target
       reached", and the tab explains why. Set the goal's Counts to Contributions: the target returns.

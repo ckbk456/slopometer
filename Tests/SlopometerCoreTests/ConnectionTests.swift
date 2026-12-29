@@ -178,7 +178,8 @@ struct ConnectionTests {
         #expect(snapshot.points.allSatisfy { $0.count == nil })
         #expect(snapshot.widgets.allSatisfy { $0.points.allSatisfy { $0.count == nil } })
         #expect(snapshot.lastSuccessfulSync == nil)
-        #expect(snapshot.notices.first == SnapshotBuilder.notSyncedNotice(for: "ckbk123"))
+        #expect(snapshot.info?.first == SnapshotBuilder.notSyncedNotice(for: "ckbk123"))
+        #expect(snapshot.notices.isEmpty)
         #expect(try !cache.holds("ckbk123"))
         #expect(try cache.holds("CKBK456"))
     }

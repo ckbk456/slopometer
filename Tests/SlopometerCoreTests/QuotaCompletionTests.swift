@@ -321,8 +321,40 @@ struct ContributionGoalTests {
         #expect(snapshot.widget(.medium)?.points.last?.achievement == quota.achievement)
         #expect(snapshot.widget(.large)?.points.last?.achievement == quota.achievement)
         #expect(snapshot.points.dropLast().allSatisfy { $0.achievement == nil })
-        #expect(!snapshot.notices.contains { $0.contains("needs a GitHub token") })
+        #expect(snapshot.notices.isEmpty)
+        #expect(snapshot.info == [])
         #expect(try SharedSnapshot.decode(SharedSnapshot.encode(snapshot)) == snapshot)
+    }
+
+    @Test func aPausedPRGoalIsNotAProblemButStaleDataAndFailuresAre() throws {
+        var settings = settings()
+        settings.goal = Goal(metric: .prsMerged, target: 10)
+        #expect(settings.goalIsPaused(tokenUsable: false))
+        #expect(!settings.goalIsPaused(tokenUsable: true))
+        let cache = try cache([today: 12])
+        let paused = try snapshot(settings, cache)
+        #expect(paused.quota == nil)
+        #expect(paused.notices.isEmpty)
+        settings.goal = Goal(metric: .contributions, target: 10)
+        #expect(!settings.goalIsPaused(tokenUsable: false))
+        settings.goal = nil
+        #expect(!settings.goalIsPaused(tokenUsable: false))
+        let failed = try SnapshotBuilder.build(
+            settings: settings, cache: cache, tokenUsable: false, problems: ["Sync failed."],
+            now: now.addingTimeInterval(SnapshotBuilder.staleAfter + 60))
+        #expect(failed.notices.first == "Sync failed.")
+        #expect(failed.notices.contains { $0.contains("stale") })
+    }
+
+    @Test func snapshotsWrittenBeforeInfoExistedStillDecode() throws {
+        let snapshot = try snapshot(settings(), cache([today: 12]))
+        var object = try #require(
+            JSONSerialization.jsonObject(with: SharedSnapshot.encode(snapshot)) as? [String: Any])
+        object["info"] = nil
+        object["notices"] = ["Older note"]
+        let old = try SharedSnapshot.decode(JSONSerialization.data(withJSONObject: object))
+        #expect(old.info == nil)
+        #expect(old.notices == ["Older note"])
     }
 
     @Test func missingTodayIsUnknownWhileAReportedZeroIsARealCount() throws {
@@ -332,7 +364,8 @@ struct ContributionGoalTests {
         let unknown = try snapshot(settings, cache)
         #expect(unknown.quota == nil)
         #expect(unknown.todayCount == nil)
-        #expect(unknown.notices.contains { $0.contains("not available yet") })
+        #expect(unknown.info?.contains { $0.contains("not available yet") } == true)
+        #expect(unknown.notices.isEmpty)
         #expect(try cache.quotaAchievements(settings: settings, metric: .contributions).isEmpty)
         try cache.replaceCalendar([today: 0], source: .profilePage, at: now)
         let zero = try snapshot(settings, cache)

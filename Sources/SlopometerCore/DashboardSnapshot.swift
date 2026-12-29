@@ -102,6 +102,12 @@ public struct DashboardSettings: Codable, Equatable, Sendable {
     }
 
     public var timeZone: TimeZone { TimeZone(identifier: timeZoneID) ?? .current }
+
+    /// An enabled PR goal that nothing can count yet. It is kept rather than switched to
+    /// contributions, because the same target would then mean something else.
+    public func goalIsPaused(tokenUsable: Bool) -> Bool {
+        goal?.metric.requiresToken == true && !tokenUsable
+    }
 }
 
 /// What every surface renders: the app window, menu bar, and widget read the same values.
@@ -191,8 +197,11 @@ public struct DashboardSnapshot: Codable, Equatable, Sendable {
     public let todayCount: Int?
     public let quota: Quota?
     public let lastSuccessfulSync: Date?
-    /// Plain-language coverage, staleness, and token notes. Never empty when data is missing.
+    /// Plain-language problems: something failed, or the counts shown may be wrong.
     public let notices: [String]
+    /// Plain-language states that are not problems, such as waiting for the first sync. Nil
+    /// in snapshots from before 1.1.2, which listed these under `notices`.
+    public var info: [String]? = nil
     /// The build that wrote the shared copy; nil in memory and in snapshots from before 0.11.1,
     /// which still decode because the key is optional.
     public var writerBuild: BuildStamp? = nil
@@ -217,7 +226,7 @@ public struct DashboardSnapshot: Codable, Equatable, Sendable {
         chartStyle: .grid, rangeDays: 30, averageWindow: 0, sourceLabel: "Not configured",
         scopeLabel: "", points: [], widgets: [], todayCount: nil, quota: nil,
         lastSuccessfulSync: nil,
-        notices: ["Open Slopometer and enter a GitHub username."])
+        notices: [], info: ["Open Slopometer and enter a GitHub username."])
 }
 
 public enum SnapshotBuilder {
@@ -253,7 +262,7 @@ public enum SnapshotBuilder {
         let span = max(settings.rangeDays + warmUp, WidgetSettings.minimumHistoryDays)
         let allDays = CalendarDay.range(from: today.adding(days: -(span - 1)), through: today)
         var notices = problems
-        if !holdsAccount { notices.insert(notSyncedNotice(for: settings.login), at: 0) }
+        var info = holdsAccount ? [] : [notSyncedNotice(for: settings.login)]
         let records = holdsAccount ? try cache.pullRequests() : []
         let prCoverageComplete =
             tokenUsable && !state.pullRequestResultsIncomplete
@@ -280,11 +289,6 @@ public enum SnapshotBuilder {
             sourceLabel = state.calendarSource?.label ?? "Not synced yet"
             scopeLabel = "Account-wide"
             lastSync = state.lastCalendarSync
-            if state.calendarSource == .profilePage {
-                notices.append(
-                    "Username only: read from your public profile page. Add a token for PR stats."
-                )
-            }
         } else if tokenUsable {
             series = dailySeries(settings.metric)
             sourceLabel = "GitHub search API"
@@ -300,7 +304,7 @@ public enum SnapshotBuilder {
             sourceLabel = "Needs a GitHub token"
             scopeLabel = ""
             lastSync = nil
-            notices.append(tokenNeededNotice(for: settings.metric))
+            info.append(tokenNeededNotice(for: settings.metric))
         }
 
         if let lastSync, now.timeIntervalSince(lastSync) > staleAfter {
@@ -358,7 +362,7 @@ public enum SnapshotBuilder {
                     progress = QuotaProgress(goal: goal, contributionCount: count, source: source)
                 } else {
                     progress = nil
-                    notices.append(
+                    info.append(
                         "Today's contribution count is not available yet; your daily goal is saved."
                     )
                 }
@@ -367,10 +371,7 @@ public enum SnapshotBuilder {
                     goal: goal, repositories: settings.repositories, records: records, today: today,
                     timeZone: timeZone, coverageComplete: prCoverageComplete)
             } else {
-                progress = nil
-                notices.append(
-                    "Your PR goal needs a GitHub token. Choose Contributions in Settings to use a public username."
-                )
+                progress = nil  // Paused; the app says so where the goal can be changed.
             }
             if let progress {
                 quota = DashboardSnapshot.Quota(
@@ -393,7 +394,7 @@ public enum SnapshotBuilder {
             averageWindow: settings.averageWindow, sourceLabel: sourceLabel,
             scopeLabel: scopeLabel, points: points, widgets: widgets,
             todayCount: points.last?.count, quota: quota,
-            lastSuccessfulSync: lastSync, notices: notices, theme: settings.theme,
+            lastSuccessfulSync: lastSync, notices: notices, info: info, theme: settings.theme,
             appearance: settings.appearance)
     }
 }
@@ -457,7 +458,7 @@ extension DashboardSnapshot {
             tier: tier, metric: metric, chartStyle: chartStyle, rangeDays: rangeDays,
             averageWindow: averageWindow, sourceLabel: sourceLabel, scopeLabel: scopeLabel,
             points: points, widgets: widgets, todayCount: todayCount, quota: quota,
-            lastSuccessfulSync: lastSuccessfulSync, notices: notices, writerBuild: writerBuild,
-            theme: theme, appearance: appearance)
+            lastSuccessfulSync: lastSuccessfulSync, notices: notices, info: info,
+            writerBuild: writerBuild, theme: theme, appearance: appearance)
     }
 }

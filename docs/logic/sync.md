@@ -93,7 +93,7 @@ remembered owner or "Checking…" instead of a stale verdict. Failures back off 
 from 2 minutes to 1 hour; rate limits wait until GitHub's reset time. A new account's sync
 clears the previous account's cache. Until then `SnapshotBuilder` treats a cache whose
 `sync_state.login` names another account as empty: no counts, quota, PR evidence, or sync
-time, and the notice "No data for @x yet. It appears after the next sync." The app's
+time, and the note "No data for @x yet. It appears after the next sync." The app's
 evidence and repository list read nothing from such a cache either.
 
 ## Snapshot
@@ -101,8 +101,10 @@ evidence and repository list read nothing from such a cache either.
 `SnapshotBuilder` turns settings plus cache into `DashboardSnapshot`: points for the
 selected range with unknown days as nil, a trailing average over completed days only
 (today is marked incomplete and has no average), today's count, the quota with its
-PR evidence (empty for contribution goals), the last successful sync, and plain-language notices for missing token,
-stale data (older than 45 minutes), incomplete coverage, and sync errors.
+PR evidence (empty for contribution goals), the last successful sync, and two plain-language lists (1.1.2). `notices` holds problems:
+stale data (older than 45 minutes), incomplete coverage, and sync errors. `info` holds
+states that are not problems: waiting for the first sync or today's count, and a PR metric
+that needs a token. A public username is the normal setup, so it gets neither.
 
 The app writes the snapshot as JSON to the App Group container
 `5U4584QFCQ.vn.infinitex.slopometer` and reloads widget timelines only when the bytes change.
@@ -249,8 +251,10 @@ and app state; it never fetches on its own:
   The strip is hidden when no series matches or all seven days are unknown; unknown
   days show an en dash and today is outlined as incomplete.
 - **Status rows:** sync state (syncing, relative time since the last successful sync,
-  or not synced yet), the account with its connection wording on a second line, and every snapshot notice and
-  widget sharing problem the headline does not already state, in the primary color.
+  or not synced yet), the account with its connection wording on a second line, and the notes the
+  headline does not already state, in the primary color. Only problems (`notices` and
+  widget sharing) get the amber triangle; `info` is gray. A paused PR goal is a gray row,
+  "Daily goal paused: PRs need a token", whose Change opens Daily goal in Settings.
 - **Footer:** Refresh (⌘R, a spinner while syncing, disabled without a username), Open
   (⌘O, closes the panel and opens the window), Quit (⌘Q), and the build summary.
   macOS 26 and later use Liquid Glass button styles; earlier systems, and builds from
@@ -391,7 +395,7 @@ Activity, menu tiles, and widgets only display their own metric's saved achievem
 The former PR annotations on Contributions were a bug: they are removed. A contribution
 goal works in username-only mode using the successfully refreshed public calendar, or
 in token mode using the API calendar. Its quota card shows the source and account-wide
-total without PR evidence controls. Missing today means no quota count yet and a notice;
+total without PR evidence controls. Missing today means no quota count yet and a gray note;
 known zero remains zero. A widget shows the goal only when it counts the widget's metric.
 
 Settings now groups the enable switch, Counts (all three metrics), Daily target,
@@ -400,7 +404,8 @@ PR metric choices (in Activity, Widgets, and Settings, through the shared `Metri
 goal are disabled without a usable token. Counts remains usable so an enabled PR goal
 can be switched to Contributions. Enabling a parked PR goal without a token chooses
 Contributions; losing a token while a goal is enabled preserves that PR setting and
-shows a token-needed notice rather than silently changing its meaning.
+says the goal is paused rather than silently changing its meaning
+(`DashboardSettings.goalIsPaused`): a target of 10 PRs is not a target of 10 contributions.
 
 `SyncReport.calendarUpdated` is set only after the calendar cache replacement succeeds.
 `confirms(metric)` gates new achievements and notifications independently: failed PR
