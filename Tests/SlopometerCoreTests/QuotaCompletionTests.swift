@@ -194,7 +194,8 @@ struct QuotaHistoryTests {
         let old = Data(#"{"day":"2026-10-28","target":2,"count":2,"timeZoneID":"UTC"}"#.utf8)
         let achievement = try JSONDecoder().decode(QuotaAchievement.self, from: old)
         #expect(achievement.metric == nil)
-        #expect(achievement.detail.contains("2 / 2 PRs"))
+        #expect(achievement.label == "Target reached")
+        #expect(achievement.detail.contains("Target of 2 PRs reached"))
     }
 
     @Test func incompleteUnconfirmedAndUncoveredDataCannotEarnWins() throws {

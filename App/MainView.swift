@@ -523,7 +523,8 @@ private struct QuotaCard: View {
                 Spacer()
                 status
             }
-            if let achievement = quota.achievement {
+            // The status already says it, unless the target was raised after the win.
+            if let achievement = quota.achievement, !quota.isReached {
                 QuotaAchievementLabel(achievement: achievement)
             }
             QuotaMeter(count: quota.count, target: quota.target)

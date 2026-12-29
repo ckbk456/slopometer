@@ -284,3 +284,9 @@ and a refused classic token no longer advertises it. Visible wording
 says "target" instead of "quota"; code and stored names are unchanged. GitHub sign-in stays
 deferred. Checks in
 the [desktop guide](testing/MANUAL%20TO-DO/desktop-and-appearance.md) are pending.
+
+Target reached label (1.1.1): widgets and the target card repeated the count saved when the
+target was first confirmed ("Target reached · 20 / 10") beside a live count that had moved
+on. The label now only says "Target reached", the target card no longer says it twice, and
+chart tooltips name the target without the saved count. Stored wins are unchanged. The check
+in the [measurements guide](testing/MANUAL%20TO-DO/measurements-and-sync.md) is pending.

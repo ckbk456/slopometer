@@ -61,7 +61,8 @@ that target, its target and achieved count are kept permanently for that day.
 Raising the quota later does not erase the win; the live count and current target
 still update normally. A later sync can confirm an observed prior day against its
 saved target, including delayed GitHub indexing. Count corrections do not retract
-an earned achievement; its label describes the count at confirmation.
+an earned achievement. Its label only says "Target reached" (1.1.1): the stored count
+stays at confirmation, so showing it beside the live count read as a wrong number.
 
 No historic targets are inferred from today's setting. Tracking starts when a
 quota is observed by this version; days never observed with a quota remain
@@ -77,8 +78,8 @@ public and API calendars shows only that source's wins, preserving the other his
 The snapshot carries optional achievements on each chart point and on today's
 quota. Older snapshots decode without them. Menu tiles, widget tiles, heatmaps,
 and column/line charts show checkmarks, and earned tiles a system-colored border. The
-quota card and quota widgets gain an earned-target label or checkmark; the menu panel
-shows it only once a raised target hides "Target reached". No border frames a whole
+quota widgets gain a "Target reached" label or checkmark; the quota card and menu panel
+show it only once a raised target hides the same words in their status. No border frames a whole
 widget, panel, or card. An optional
 per-appearance theme color customizes achievement borders and badges. Tooltips and VoiceOver
 name the original target. No animation is required; the widget stops showing
