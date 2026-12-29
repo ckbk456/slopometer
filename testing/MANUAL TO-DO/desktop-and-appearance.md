@@ -93,7 +93,7 @@ checks below were not separately reported and remain pending.
 ## Menu-bar panel (0.8.0): pending
 
 - [ ] Clicking the badge opens a rounded panel (not a menu); the badge itself is unchanged.
-- [ ] With a quota: caption "DAILY SLOP QUOTA" with the quota metric's icon, count / target,
+- [ ] With a quota: caption "DAILY SLOP TARGET" with the quota metric's icon, count / target,
       "<unit> today in <scope>", status (Target reached / N to go / Coverage incomplete),
       and the tick meter agree with the dashboard's quota card.
 - [ ] Without a quota: the selected metric's title, icon, and today's count; unknown
@@ -227,7 +227,7 @@ checks below were not separately reported and remain pending.
 ## Saved configurations (1.0.0): pending
 
 - [ ] Activity › Configurations › "Save as New Configuration…" names and saves the current
-      metric, repositories, chart, range, average, colors, and quota; the menu then shows
+      metric, repositories, chart, range, average, colors, and target; the menu then shows
       its name with a checkmark.
 - [ ] Changing any of those marks it "(edited)"; "Update" saves the change; choosing it
       again discards the edit. Changing light/dark, timezone, or a widget does not mark it.
@@ -399,7 +399,7 @@ macOS 27.0.1). The fix slices the layout's subviews with explicit `Range<Int>` v
 - [ ] Toggle Automatic accent color and Automatic achievement border repeatedly:
   the switch, swatch, help button, and rows below stay in place. Automatic dims and
   disables the swatch; manual enables the same picker without moving it.
-- [ ] Open each (?) help beside sharing, gradient actions, Mapping, Quota meter,
+- [ ] Open each (?) help beside sharing, gradient actions, Mapping, Target meter,
   the two automatic colors, and Average line. All former descriptions remain
   available; closing popovers does not steal text focus or scroll the form.
 - [ ] With Contributions selected, PR wins never appear. Enable a contribution goal,
@@ -459,3 +459,5 @@ macOS 27.0.1). The fix slices the layout's subviews with explicit `Range<Int>` v
 - [ ] Without a token, the username caption says private contributions count only if the
       GitHub profile shows them, and is not cut off at the minimum window width.
 - [ ] Appearance previews and their tooltips say contributions, not PRs.
+- [ ] No visible text, tooltip, notification, or VoiceOver label says "quota": menu bar
+      panel, Activity, Settings, Configurations menu, Widgets tab, and all widget sizes.

@@ -128,7 +128,7 @@ private struct HeatmapGrid: View {
             if points.contains(where: { $0.achievement != nil }) {
                 HStack(spacing: 4) {
                     QuotaAchievementBorder(cornerRadius: 2).frame(width: 10, height: 10)
-                    Text("Quota reached")
+                    Text("Target reached")
                 }
             }
             HStack(spacing: 4) {
@@ -441,7 +441,7 @@ private struct TrendChart: View {
                 }
             }
             if points.contains(where: { $0.achievement != nil }) {
-                Label("Quota reached", systemImage: "checkmark.circle.fill")
+                Label("Target reached", systemImage: "checkmark.circle.fill")
             }
             Spacer(minLength: 0)
         }

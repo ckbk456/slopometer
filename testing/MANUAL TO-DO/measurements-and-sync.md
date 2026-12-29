@@ -36,7 +36,7 @@ Provider integration and daily goals are implemented. Human/provider gates below
 - [ ] Confirm 7/30-day averages include zero days, warm-up history, and missing-data gaps.
 - [ ] Set/edit a quota; exceed it; verify exact scope/unit, day reset, and PR evidence.
 - [ ] Quota notification (1.0.0): turning on "Notify when reached" asks for macOS
-      permission once; reaching the target shows one "Daily slop quota reached" banner
+      permission once; reaching the target shows one "Daily slop target reached" banner
       after the next sync, with the unit and scope; later syncs, a relaunch, or exceeding
       the target the same day post nothing more; the next day it can fire again.
 - [ ] With some PRs possibly missing (a failed token), no notification is posted even

@@ -20,7 +20,7 @@ public enum WidgetHeadline: String, Codable, CaseIterable, Identifiable, Sendabl
 
     public var title: String {
         switch self {
-        case .quota: "Daily quota"
+        case .quota: "Daily target"
         case .today: "Today's count"
         }
     }

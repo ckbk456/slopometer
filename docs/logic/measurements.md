@@ -26,7 +26,7 @@ to "all" so new repositories are included; the last ticked repository stays tick
 without capping it, and reports `isReached` only when coverage is complete. Contributions are never re-bucketed: the provider's
 day labels are used as-is.
 
-`QuotaCompletion` decides the opt-in "Daily slop quota reached" notification (Settings ›
+`QuotaCompletion` decides the opt-in "Daily slop target reached" notification (Settings ›
 Daily goal › "Notify when reached", off by default). After each sync, one is due when
 `SyncReport.confirms` establishes a successful fetch of the goal metric (calendar
 replacement for contributions; verified, complete PR sync for PR goals), the quota

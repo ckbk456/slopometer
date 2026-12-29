@@ -280,5 +280,7 @@ are the main product and PR tracking is an optional extra (SPEC, SCOPE, and READ
 New goals count contributions in either mode; saved goals are unchanged. Appearance previews
 use contributions, and the username caption says when private contributions count.
 InsecuSlopometer™ moved from Tokens to a collapsed Advanced group at the bottom of Settings,
-and a refused classic token no longer advertises it. GitHub sign-in stays deferred. Checks in
+and a refused classic token no longer advertises it. Visible wording
+says "target" instead of "quota"; code and stored names are unchanged. GitHub sign-in stays
+deferred. Checks in
 the [desktop guide](testing/MANUAL%20TO-DO/desktop-and-appearance.md) are pending.

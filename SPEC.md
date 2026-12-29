@@ -15,10 +15,11 @@ or quality.
 Contributions from a public username are the main product; PR tracking with a token is
 an optional extra. Product copy leads with contributions and names PRs only where a PR
 metric is chosen or a token is discussed. Say "contributions", never "commits": GitHub's
-total also counts PRs, issues, reviews, and more, and cannot be split.
+total also counts PRs, issues, reviews, and more, and cannot be split. Visible
+wording is "target", never "quota"; code and stored names keep `quota`.
 
 Use restrained instrument-like presentation with occasional labels such as
-"Daily slop quota." Always expose the real unit: contributions, PRs opened, or
+"Daily slop target." Always expose the real unit: contributions, PRs opened, or
 authored PRs merged. Avoid opaque slop scores, worker rankings, quality claims,
 or fabricated AI attribution. The tagline is "Your daily slop, quantified."
 
@@ -29,7 +30,7 @@ or fabricated AI attribution. The tagline is "Your daily slop, quantified."
    app window, and quit. Quitting stops this application's polling.
 2. **Desktop widget (WidgetKit):** the at-a-glance surface on the desktop or in
    Notification Center, in the system widget sizes. It shows chart, metric/scope
-   label, quota, and freshness from the latest shared snapshot. It never fetches
+   label, target, and freshness from the latest shared snapshot. It never fetches
    or reads credentials. Clicking it opens the app window.
 3. **App window:** inspect dates and the PRs behind a count, enter the account and
    optional token, set goals, and edit appearance.
@@ -109,7 +110,7 @@ Display last successful sync and incomplete coverage alongside cached data.
   reads a metric's counts from the same daily series.
 - Each widget size has its own settings, with a live preview, in the app
   window's Widgets tab, and does not follow the Activity tab's metric or view. Every size chooses its headline (the daily
-  quota when one is active, else today's count) and its metric. Small shows the
+  target when one is active, else today's count) and its metric. Small shows the
   headline only; medium shows the last 7 days as daily tiles; large chooses grid
   (a calendar of the last 5 weeks, one tile per day) or columns/line (last 30 or 90 days). Each window is labeled.
   Widgets omit the moving average, which stays in the app window.
@@ -119,7 +120,7 @@ Display last successful sync and incomplete coverage alongside cached data.
   zero-activity days in the denominator. Unknown days invalidate the affected
   window. Fetch pre-range history for warm-up; insufficient history has no average.
 - Today is labeled incomplete. The default trend uses completed days; today's
-  live count and quota remain visible separately.
+  live count and target remain visible separately.
 
 ## Daily goal
 
@@ -138,7 +139,7 @@ expose totals rather than an invented list of individual events. Public and API
 calendars can label activity on different dates, so their earned histories are
 kept separately and shown only with the matching source.
 
-Show "Daily slop quota: 3 / 5 contributions" (or the PR metric) with unit and
+Show "Daily slop target: 3 / 5 contributions" (or the PR metric) with unit and
 scope. Progress may exceed the target. Clicking a PR goal's count reveals its exact
 PR evidence. Today changes at calendar midnight in the selected timezone; target
 edits apply immediately without altering raw events. Historical achievements keep
@@ -160,7 +161,7 @@ control size in the app window and menu bar panel, while widgets keep the system
 accessibility preferences; color alone must not convey a count or status.
 
 A saved configuration includes metric, repository filter, chart, range, average,
-theme, and the daily quota (or none). It is saved, updated, renamed, and deleted from
+theme, and the daily target (or none). It is saved, updated, renamed, and deleted from
 the app window's Activity tab and switched there or from the menu bar panel. The
 account, tokens, timezone, light/dark choice, and widgets are shared: each widget size
 keeps its own settings rather than following a configuration. Start with one account;
@@ -207,7 +208,7 @@ sends no account, token, or usage data. See the [updates guide](docs/logic/updat
 
 - Each chart and the widget agree on the same daily data and explain missing or
   stale data.
-- PR quotas can be traced to stable PR IDs and reproduce their timezone boundaries.
+- PR targets can be traced to stable PR IDs and reproduce their timezone boundaries.
 - Pagination/repeated sync cannot double-count; delayed merges and removed PRs
   are reconciled.
 - Username-only and token tiers each label their source and the features they lack.

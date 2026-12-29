@@ -191,7 +191,7 @@ struct SettingsView: View {
                     TimeZonePicker(selection: bindable.settings.timeZoneID)
                 }
                 HStack(alignment: .firstTextBaseline) {
-                    Text("PR days and the quota reset at midnight here.")
+                    Text("PR days and the daily target reset at midnight here.")
                         .font(.caption).foregroundStyle(.secondary)
                     Spacer()
                     InfoButton("About timezones") {

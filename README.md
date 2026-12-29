@@ -27,7 +27,7 @@ Grid, column, and line views; 30/90/365-day ranges; 7/30-day averages. Color the
 gradient presets (Slop Electric, GitHub, Vibe Coded, Rainbow, and more) or a custom
 gradient of up to 8 colors, saved under your own names, with a System/Light/Dark switch.
 Saved configurations, optional launch at login, an opt-in notification when the daily
-quota is reached, and in-app updates. See the [short roadmap](ROADMAP.md).
+target is reached, and in-app updates. See the [short roadmap](ROADMAP.md).
 
 ## Uninstall
 

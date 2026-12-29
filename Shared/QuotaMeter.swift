@@ -110,7 +110,7 @@ struct QuotaAchievementLabel: View {
         Label(achievement.label, systemImage: "checkmark.seal.fill")
             .font(.caption.weight(.semibold))
             .foregroundStyle(renderingMode == .fullColor ? colors.achievementText : .primary)
-            .help("Earned against that day's saved target. Later quota changes keep this win.")
+            .help("Earned against that day's saved target. Later target changes keep this win.")
     }
 }
 

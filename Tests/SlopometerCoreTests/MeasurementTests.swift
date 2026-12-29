@@ -124,7 +124,7 @@ struct QuotaTests {
             timeZone: bangkok, coverageComplete: true)
         #expect(progress.count == 4)
         #expect(progress.isReached)
-        #expect(progress.headline == "Daily slop quota: 4 / 3 authored PRs merged")
+        #expect(progress.headline == "Daily slop target: 4 / 3 authored PRs merged")
         #expect(progress.evidence.map(\.id) == ["m4", "m3", "m2", "m1"])
     }
 

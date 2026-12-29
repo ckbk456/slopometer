@@ -26,7 +26,7 @@ struct QuotaCompletionTests {
 
     @Test func reachedQuotaIsAnnouncedWithItsUnitAndScope() {
         let completion = due(quota(count: 4))
-        #expect(completion?.title == "Daily slop quota reached")
+        #expect(completion?.title == "Daily slop target reached")
         #expect(completion?.body == "4 / 3 authored PRs merged today, all readable repositories.")
     }
 

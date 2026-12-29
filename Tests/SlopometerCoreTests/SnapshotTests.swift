@@ -213,7 +213,7 @@ struct SnapshotTests {
         configured.goal = Goal(metric: .prsMerged, target: 2)
         let snapshot = try SnapshotBuilder.build(
             settings: configured, cache: cache, tokenUsable: true, problems: [], now: now)
-        #expect(snapshot.quota?.headline == "Daily slop quota: 1 / 2 authored PRs merged")
+        #expect(snapshot.quota?.headline == "Daily slop target: 1 / 2 authored PRs merged")
         #expect(snapshot.quota?.evidence.map(\.id) == ["a"])
         #expect(snapshot.todayCount == 1)
         #expect(snapshot.points.suffix(2).map(\.count) == [1, 1])

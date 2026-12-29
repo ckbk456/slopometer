@@ -237,7 +237,7 @@ Clicking the badge opens a window-style panel (`MenuBarExtra` with `.window`, in
 and app state; it never fetches on its own:
 
 - **Headline:** a caption with the badge's Octicon. With an active quota it shows
-  "Daily slop quota", count / target, "<unit> today in <scope>", the dashboard's
+  "Daily slop target", count / target, "<unit> today in <scope>", the dashboard's
   status wording (Coverage incomplete, Target reached, or N to go), and the
   `QuotaMeter`. Otherwise it shows the badge metric's title and today's count, or an
   en dash when unknown. A PR metric without a usable token says it needs a token;
@@ -280,6 +280,8 @@ Owners: `App/MainView.swift`, `App/SettingsView.swift`, `App/Glass.swift`.
   a subscript taking any sequence of indices, Swift prefers it over the range-expression
   one, and a partial range is endless, so SwiftUI walked past the last subview and the
   1.0.5 app trapped at launch before its window appeared.
+- The daily target is called "target" everywhere a person can see it (1.1.0). These guides
+  and the code keep `quota` for the same thing, as do stored keys and `quota_days`.
 - The quota card and menu bar panel mark "N to go" with the goal metric's Octicon, not
   an hourglass: it counts what is left to the target, not time left in the day.
 - With no saved configurations, the Configurations menu explains itself in a disabled

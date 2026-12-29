@@ -3,7 +3,7 @@ import Observation
 import SlopometerCore
 @preconcurrency import UserNotifications
 
-/// The opt-in "Daily slop quota reached" notification, at most once per goal and day.
+/// The opt-in "Daily slop target reached" notification, at most once per goal and day.
 /// The rules are in `QuotaCompletion`; this posts it and remembers what was announced.
 @MainActor
 @Observable
