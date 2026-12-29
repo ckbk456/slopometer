@@ -181,7 +181,7 @@ read the resolved colors from `@Environment(\.slopColors)`, set by `.slopTheme(_
 color scheme. `DashboardSettings.appearance` (System, Light, Dark) sets `NSApp.appearance`
 for the window and menu bar panel and travels in `DashboardSnapshot.appearance` (nil means
 System); a forced widget sets its color scheme before resolving the theme and draws the
-matching reference background instead of the system fill. `DashboardSettings.savedThemes`
+matching reference background instead of the system fill (see "Widget background"). `DashboardSettings.savedThemes`
 holds named `SavedTheme`s; a saved theme's id is also its theme's `presetID`, so it stays
 selected until edited, and the editor remembers it as the origin so it can be updated in
 place. Editing clears `presetID`, as for presets. Column bars take their day's fill; the tinted/unfocused widget rendering
@@ -310,7 +310,7 @@ Owners: `App/MainView.swift`, `App/SettingsView.swift`, `App/Glass.swift`.
   tier badge, and the refresh and `?` buttons use Liquid Glass; controls inside a glass
   card stay borderless or bordered so glass is not stacked on glass. macOS 14 and 15, and
   builds made with an SDK before macOS 26 (CI uses Xcode 16.4), keep the earlier fills.
-  Widgets are unchanged.
+  Widgets have their own background, below.
 - Translucent window (1.1.0 development): the whole window, title bar and toolbar
   included, sits on AppKit's sidebar material blended with what is behind the window
   (`NSVisualEffectView`, `.sidebar`, behind-window), so the desktop's colors show through
@@ -319,6 +319,26 @@ Owners: `App/MainView.swift`, `App/SettingsView.swift`, `App/Glass.swift`.
   and Widgets hide their forms' opaque scroll background so the material shows around the
   grouped sections. Like a sidebar, the material turns flat while the window is inactive,
   and the system makes it opaque with Reduce Transparency. The layout is unchanged.
+
+## Widget background
+
+In full color (the desktop is focused, or Widget style is Full-color) macOS puts a widget
+on an opaque plate; the earlier `.fill.tertiary` background did not let the desktop through. Apple's
+Batteries widget gets glass there by asking the host for it:
+`preferredBackgroundStyle(.blur)`. WidgetKit exports that call but its public interface
+omits it, so it is private API: acceptable for a notarized direct download, not for the Mac
+App Store, and Apple may change it in any release.
+
+- `Widget/SPI/WidgetKitSPI.swiftmodule` declares only that call. Its ABI name is WidgetKit,
+  so it resolves to WidgetKit's own symbols, and its macOS 26 availability makes them weak
+  imports.
+- `Widget/HostGlass.swift` checks for those symbols at launch. With them the glass widget
+  runs over a clear background; without them, on macOS 14 and 15, and in builds from SDKs
+  before macOS 26, the plain widget runs with the earlier background. Both use the same
+  kind, so placed widgets survive a change either way.
+- The glass follows the desktop's light or dark appearance. A widget forced to the other one
+  draws its reference background at 70 % over the glass so its text stays readable.
+- After a major macOS update, check that focused desktop widgets still show glass.
 
 ## Known limits
 

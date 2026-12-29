@@ -432,3 +432,16 @@ macOS 27.0.1). The fix slices the layout's subviews with explicit `Range<Int>` v
 - [ ] Menu bar panel on macOS 26+: no gray backing, the system glass panel; over a bright
       and a busy wallpaper the count, "Target reached", accent text, meter ticks, and 7-day
       tiles stay readable. If not, the backing comes back.
+
+## Glass widgets (1.1.0) — development build
+
+- [ ] macOS 26+, Icon & widget style Default: click the desktop. Every size keeps its theme
+      colors and shows the wallpaper through glass, like Apple's Batteries widget.
+- [ ] Over a bright, a busy, and a dark wallpaper, light and dark appearance: the count,
+      captions, sync footer, and zero tiles stay readable.
+- [ ] Appearance forced to the opposite of the system's: readable text, and some of the
+      desktop still shows through.
+- [ ] Focus another app, then try Clear and Tinted: the one-color rendering is unchanged.
+- [ ] Reduce Transparency and Increase Contrast stay legible.
+- [ ] A widget placed with 1.0.6 becomes glass after updating, without being re-added.
+- [ ] macOS 14 or 15: the widget loads with its earlier background.
