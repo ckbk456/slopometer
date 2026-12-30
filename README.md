@@ -44,7 +44,7 @@ updates itself when you say yes.
   </tr>
   <tr>
     <td width="50%" align="center"><img src="docs/images/line.webp" alt="Line chart of daily contributions with a dashed 7-day average"><br>📈 <b>Line, with a moving average</b></td>
-    <td width="50%" align="center"><img src="docs/images/menu-bar.webp" alt="Menu bar panel showing today's contributions and the last 7 days"><br>🔝 <b>Menu bar</b></td>
+    <td width="50%" align="center"><img src="docs/images/menu-bar.webp" alt="Menu bar panel showing 42 of 69 contributions today and the last 7 days"><br>🔝 <b>Menu bar</b></td>
   </tr>
 </table>
 
@@ -61,7 +61,7 @@ updates itself when you say yes.
 ### 🎨 Pick your slop color
 
 <div align="center">
-<img src="docs/images/themes.webp" width="840" alt="The large widget in all ten theme presets">
+<img src="docs/images/themes.webp" width="840" alt="The large widget in all ten theme presets, each on a wallpaper in its own colors">
 
 <sub>Slop Electric · GitHub · Vibe Coded · Rainbow · Sunset<br>
 Ocean · Halloween · Mono · Viridis · Cividis</sub>
