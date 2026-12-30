@@ -237,7 +237,7 @@ public struct GitHubClient: Sendable {
         ]
         var request = URLRequest(url: components.url!)
         Self.authorize(&request, token: token)
-        let (data, response) = try await transport.send(request)
+        let (data, response) = try await transmit(request)
         await searchLimiter.observe(
             remaining: response.value(forHTTPHeaderField: "X-RateLimit-Remaining")
                 .flatMap(Int.init),
@@ -270,8 +270,15 @@ public struct GitHubClient: Sendable {
     }
 
     private func send(_ request: URLRequest) async throws -> Data {
-        let (data, response) = try await transport.send(request)
+        let (data, response) = try await transmit(request)
         return try Self.body(data, response)
+    }
+
+    /// The only way out to the network. A stopped sync sends nothing more, so a token
+    /// removed while it runs is not used again.
+    private func transmit(_ request: URLRequest) async throws -> (Data, HTTPURLResponse) {
+        try Task.checkCancellation()
+        return try await transport.send(request)
     }
 
     /// The body of a successful response, or the error GitHub's status code means.

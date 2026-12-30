@@ -392,6 +392,22 @@ struct SyncCoordinatorTests {
         #expect(AccessToken.Kind(of: "0123456789abcdef0123456789abcdef01234567") == .classic)
     }
 
+    @Test func onlyGitHubTokensAreRecognized() {
+        for token in [
+            "github_pat_11ABC_def", "ghp_abc", "gho_abc", "ghu_abc", "ghs_abc.def-ghi_jkl",
+            "0123456789abcdef0123456789abcdef01234567",
+        ] {
+            #expect(AccessToken.isRecognized(token), "\(token)")
+        }
+        for other in [
+            "", "hunter2", "correct horse battery staple", "github_pat_", "ghp_", "ghr_abc",
+            "ghp_abc def", "ghp_abc\n", "my ghp_abc", "sk-abc", "glpat-abc",
+            "0123456789abcdef0123456789abcdef0123456", "https://github.com/me/app",
+        ] {
+            #expect(!AccessToken.isRecognized(other), "\(other)")
+        }
+    }
+
     @Test func failedSyncKeepsCachedDataAndLastSuccess() async throws {
         let cache = try MeasurementCache()
         try cache.reset(for: "me")
@@ -478,6 +494,59 @@ struct IncrementalSyncTests {
         #expect(state.lastFullPullRequestSync == now)
         #expect(state.pullRequestCheckpoints == ["a": now])
         #expect(state.pullRequestCoverageStart == day("2025-09-16").start(in: bangkok))
+    }
+
+    /// Cancels the task a sync runs in, as removing a token does.
+    @Sendable private static func stopSync() {
+        withUnsafeCurrentTask { task in task?.cancel() }
+    }
+
+    @Test func aStoppedSyncSendsNothingMore() async throws {
+        let cache = try MeasurementCache()
+        let transport = serving(Self.history)
+        let coordinator = SyncCoordinator(client: client(transport), cache: cache)
+        let request = request(at: now, tokens: [token, AccessToken(id: "b", value: "work")])
+        let report = await Task {
+            await coordinator.sync(request) { progress in
+                if progress.stage == .loadingOlderPullRequests { Self.stopSync() }
+            }
+        }.value
+        // Only the recent window was searched before the stop, by both tokens.
+        #expect(transport.searchQueries.count == 4)
+        #expect(transport.searchQueries.allSatisfy { $0.contains(":2026-09-15T17:00:00Z..") })
+        #expect(report.pullRequestError != nil)
+        #expect(!report.confirms(.prsOpened))
+        // The next sync refetches everything.
+        #expect(try cache.syncState().lastFullPullRequestSync == nil)
+    }
+
+    @Test func aSyncStoppedWhileCheckingTokensKeepsTheCachedAccount() async throws {
+        let cache = try MeasurementCache()
+        try cache.reset(for: "me")
+        try cache.replaceCalendar([day("2026-10-15"): 2], source: .graphQL, at: now)
+        let transport = serving(Self.history)
+        let coordinator = SyncCoordinator(client: client(transport), cache: cache)
+        let request = SyncRequest(
+            login: "typed", tokens: [token], timeZone: bangkok, now: now)
+        let report = await Task {
+            Self.stopSync()
+            return await coordinator.sync(request)
+        }.value
+        #expect(transport.requests.isEmpty)
+        #expect(!report.confirms(.contributions))
+        #expect(try cache.syncState().login == "me")
+        #expect(try cache.calendar() == [day("2026-10-15"): 2])
+    }
+
+    @Test func removedPullRequestsAreRefetchedInFull() async throws {
+        let cache = try MeasurementCache()
+        let coordinator = SyncCoordinator(client: client(serving(Self.history)), cache: cache)
+        _ = await coordinator.sync(request(at: now))
+        try cache.removePullRequests()
+        #expect(try cache.pullRequests().isEmpty)
+        let report = await coordinator.sync(request(at: now.addingTimeInterval(60)))
+        #expect(report.pullRequestSyncMode == .fullReconcile)
+        #expect(try cache.pullRequests().map(\.id) == ["old", "recent"])
     }
 
     @Test func coverageIsOnlyTheRecentWindowUntilOlderHistoryLoads() async throws {

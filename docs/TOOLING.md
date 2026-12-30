@@ -11,7 +11,7 @@ not a claim that another OS or CI run passed.
 | XcodeGen | 2.46.0; CI verifies the release archive SHA-256 | 2.46.0 |
 | Formatter | swift-format 601.0.0 pinned in `Tools/Package.swift` | Built from source with the selected toolchain; CI caches the binary |
 | GRDB | Exact 7.11.1 and committed resolution pins | Its tagged manifest requires Swift tools 6.1 |
-| Sparkle | Exact 2.10.0 (binary framework) in `project.yml`, pinned in `Package.resolved` | App target only; resolved 2026-10-18 |
+| Sparkle | Exact 2.11.1 (binary framework) in `project.yml`, pinned in `Package.resolved` | App target only; resolved 2026-12-30 |
 | Python | 3.9+ standard library for structural checks | 3.14 installation available |
 | Make | GNU Make-compatible commands | Apple-provided GNU Make 3.81 |
 | Artwork regeneration | Python 3.11+, uv, fonttools 4.67.0 and resvg-py 0.5.0; adjacent script lockfile | Separate from app build; bundled Fontsource 5.3.0 fonts |
@@ -47,6 +47,6 @@ the release machine's Keychain, and the Sparkle EdDSA signing key was generated 
 (see [Updates](logic/updates.md)). The repo does not yet include notarization
 credentials or release automation. The license is MIT (`LICENSE`).
 
-- [Sparkle 2.10.0](https://github.com/sparkle-project/Sparkle/releases/tag/2.10.0),
+- [Sparkle 2.11.1](https://github.com/sparkle-project/Sparkle/releases/tag/2.11.1),
   [sandboxing guide](https://sparkle-project.org/documentation/sandboxing/), and
   [gentle reminders](https://sparkle-project.org/documentation/gentle-reminders/).

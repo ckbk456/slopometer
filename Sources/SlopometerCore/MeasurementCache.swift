@@ -293,6 +293,24 @@ public final class MeasurementCache: Sendable {
         }
     }
 
+    /// Deletes every PR record and what syncs established about them, for a removed token.
+    /// Records do not say which token read them, so the next sync refetches what the
+    /// remaining tokens can read. The calendar and earned goal wins stay.
+    public func removePullRequests() throws {
+        try database.write { db in
+            try PullRequestRecord.deleteAll(db)
+            var state = try Self.state(db)
+            state.lastPullRequestSync = nil
+            state.pullRequestCoverageStart = nil
+            state.pullRequestResultsIncomplete = false
+            state.lastFullPullRequestSync = nil
+            state.pullRequestCheckpoints = [:]
+            try Self.write(state, db)
+        }
+        // Deleted rows stay readable in the file's free pages until it is rebuilt.
+        try database.vacuum()
+    }
+
     /// Deletes every record and the sync state, for Remove All Data. The tables and their
     /// migrations stay, so the cache can be used again.
     public func eraseAll() throws {
@@ -303,6 +321,7 @@ public final class MeasurementCache: Sendable {
             try ContributionRow.deleteAll(db)
             try StateRow.deleteAll(db)
         }
+        try database.vacuum()
     }
 
     /// Replaces the whole calendar so a series never mixes sources or keeps stale days.

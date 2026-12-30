@@ -45,6 +45,62 @@ struct MeasurementCacheTests {
         #expect(try reopened.days(in: "demo") == [record])
     }
 
+    @Test func removingPullRequestsKeepsTheCalendarAndResetsTheirSyncState() throws {
+        let cache = try MeasurementCache()
+        try cache.reset(for: "me")
+        let time = Date(timeIntervalSince1970: 1_700_000_000)
+        let calendar = [CalendarDay("2023-11-14")!: 3]
+        try cache.replaceCalendar(calendar, source: .graphQL, at: time)
+        try cache.replacePullRequests(
+            [
+                PullRequestRecord(
+                    id: "x", number: 1, title: "x", repository: "me/app", url: "u",
+                    isDraft: false, createdAt: time, mergedAt: nil)
+            ], coveringFrom: time, incomplete: true, checkpoints: ["a": time], at: time)
+        var expected = try cache.syncState()
+        expected.lastPullRequestSync = nil
+        expected.pullRequestCoverageStart = nil
+        expected.pullRequestResultsIncomplete = false
+        expected.lastFullPullRequestSync = nil
+        expected.pullRequestCheckpoints = [:]
+        try cache.removePullRequests()
+        #expect(try cache.pullRequests().isEmpty)
+        #expect(try cache.calendar() == calendar)
+        #expect(try cache.syncState() == expected)
+        #expect(expected.lastCalendarSync == time)
+    }
+
+    @Test func removedPullRequestsLeaveNoTraceInTheFile() throws {
+        let removals: [(MeasurementCache) throws -> Void] = [
+            { try $0.removePullRequests() }, { try $0.eraseAll() },
+        ]
+        for remove in removals {
+            let directory = FileManager.default.temporaryDirectory
+                .appendingPathComponent("slopometer-tests-\(UUID().uuidString)", isDirectory: true)
+            try FileManager.default.createDirectory(
+                at: directory, withIntermediateDirectories: true)
+            defer { try? FileManager.default.removeItem(at: directory) }
+            let file = directory.appendingPathComponent("cache.sqlite")
+            let cache = try MeasurementCache(path: file.path)
+            let time = Date(timeIntervalSince1970: 1_700_000_000)
+            // Enough rows to fill whole pages, which deleting alone only marks as free.
+            let records = (0..<500).map {
+                PullRequestRecord(
+                    id: "id-\($0)", number: $0, title: "private-title-\($0)",
+                    repository: "me/private-repository", url: "u", isDraft: false,
+                    createdAt: time, mergedAt: nil)
+            }
+            try cache.replacePullRequests(
+                records, coveringFrom: time, incomplete: false, checkpoints: [:], at: time)
+            #expect(try Data(contentsOf: file).range(of: Data("private-".utf8)) != nil)
+            try remove(cache)
+            for name in try FileManager.default.contentsOfDirectory(atPath: directory.path) {
+                let data = try Data(contentsOf: directory.appendingPathComponent(name))
+                #expect(data.range(of: Data("private-".utf8)) == nil, "\(name)")
+            }
+        }
+    }
+
     @Test func syncStateWrittenBeforeCheckpointsStillDecodes() throws {
         let legacy = Data(#"{"login":"me","pullRequestResultsIncomplete":true}"#.utf8)
         let state = try JSONDecoder().decode(SyncState.self, from: legacy)

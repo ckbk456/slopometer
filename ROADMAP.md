@@ -285,6 +285,16 @@ says "target" instead of "quota"; code and stored names are unchanged. GitHub si
 deferred. Checks in
 the [desktop guide](testing/MANUAL%20TO-DO/desktop-and-appearance.md) are pending.
 
+Token and update safety (1.1.3): Sparkle 2.11.1 replaces 2.10.0, which had published
+security advisories, and updates now require a signed feed
+([updates](docs/logic/updates.md)). Removing a token stops a sync that is using it and
+deletes the cached PRs; before, private PR titles could stay on disk and, with another
+token saved, on screen for up to a day. Add Token refuses text that is not a GitHub token,
+the creation link fills in read-only access and an expiry, and the app says that this access
+includes the code in PRs ([sync](docs/logic/sync.md)). Checks in the
+[measurements](testing/MANUAL%20TO-DO/measurements-and-sync.md) and
+[desktop](testing/MANUAL%20TO-DO/desktop-and-appearance.md) guides are pending.
+
 Calmer notes (1.1.2): with only a username, the menu bar panel showed amber warnings although
 nothing was wrong. Amber now means a sync failed or the count may be wrong. The "Username only"
 warning is gone, waiting states are gray, and a PR goal without a token is a gray "paused" row

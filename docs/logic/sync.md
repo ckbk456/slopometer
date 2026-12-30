@@ -35,7 +35,21 @@ Owners: `Sources/SlopometerCore/SyncCoordinator.swift`, `Connection.swift`, `Git
   some are unchecked. The Activity badge, Settings, and the menu bar panel use it. Token
   values are never shown.
 - **Token kinds:** `github_pat_` tokens are fine-grained; anything else is treated
-  as classic and is accepted only with the InsecuSlopometer™ opt-in.
+  as classic and is accepted only with the InsecuSlopometer™ opt-in. Since 1.1.3 Add Token
+  first checks that the text looks like a GitHub token (`AccessToken.isRecognized`: a known
+  prefix, or 40 hexadecimal digits), so a password pasted by mistake is neither saved nor
+  sent. Tokens saved earlier are not checked again.
+- **Creating a token:** the link opens GitHub's form with the name, read-only Pull requests
+  access, and a 90-day expiry filled in (1.1.3). Read-only access to pull requests also
+  covers the code changes in them, which the "About tokens" popover says; the app requests
+  only titles, links, dates, and repository names.
+- **Removing a token (1.1.3):** after Keychain deletes it, `AppModel.removeToken` stops a
+  sync in progress (`GitHubClient` sends no request once its task is cancelled) and
+  deletes every cached PR, because records do not say which token read them. The next sync
+  is then a full reconcile with the tokens that remain. A stopped sync's report is
+  discarded, and PRs it wrote late are deleted too. The calendar, earned target days, and
+  the repository filter stay. At launch, PRs that earlier versions left behind after the
+  last token was removed are deleted.
 
 ## PR fetch
 
@@ -298,7 +312,8 @@ Owners: `App/MainView.swift`, `App/SettingsView.swift`, `App/Glass.swift`.
   lists every saved token (name, Fine-grained or Classic chip, then "Owned by @x, counted",
   "Belongs to @x, not counted", "Rejected by GitHub, not counted", "Not checked: …", or
   "Checking…") with Remove, then one Add Token… button, the creation link, and a `?`.
-  Add Token… opens a sheet with Name and Token fields; the kind follows the prefix, and a
+  Add Token… opens a sheet with Name and Token fields; text that is not a GitHub token is
+  refused (1.1.3); the kind follows the prefix, and a
   classic token is refused unless InsecuSlopometer™ is on; the refusal suggests a
   fine-grained token and does not mention the opt-in. Asking for the token section
   from the dashboard with no token saved opens the sheet. The username is editable only

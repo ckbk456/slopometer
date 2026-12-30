@@ -58,8 +58,14 @@ Provider integration and daily goals are implemented. Human/provider gates below
       longer lists Slopometer; Quit is the only way out.
 - [ ] Relaunch after Remove All Data: the app starts empty (no username, tokens, themes,
       saved configurations, or cached activity) and the Sparkle and login prompts are at
-      their first-run defaults. Run once with a sync in progress: the sheet waits, then
+      their first-run defaults. Run once with a sync in progress: the sync stops, the sheet
       finishes, and the relaunch is still empty.
+- [ ] Removing one of two tokens (1.1.3): PRs only it could read disappear at once from the
+      chart, day detail, and widget, and do not return after the sync that follows; PRs the
+      other token can read come back; contributions and earned target days stay. Repeat
+      while "Loading older PRs…" shows.
+- [ ] Removing the last token (1.1.3) shows contributions from the public profile and no
+      PRs, also after a relaunch.
 - [ ] README uninstall fallback: with the app already in the Trash, the `security` command
       deletes the token items one per run and then reports that none are found.
 

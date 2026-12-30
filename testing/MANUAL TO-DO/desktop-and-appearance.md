@@ -58,6 +58,11 @@
       disables Add Token; a classic token with InsecuSlopometer™ off shows the refusal, which
       suggests a fine-grained token and does not name InsecuSlopometer™; a
       duplicate says it is already saved. The token value never appears afterwards.
+- [ ] Add Token refuses text that is not a GitHub token, such as a word or a link, and says
+      it wasn't saved or sent (1.1.3).
+- [ ] The creation link (Settings and the Add Token sheet) opens GitHub's form with the
+      name, a 90-day expiry, and Pull requests read-only filled in (1.1.3). "About tokens"
+      says that this access includes the code changes in PRs, and nothing in it is cut off.
 - [ ] Without a token, the dashboard's Add Token opens Settings with the sheet; with tokens,
       Review Tokens scrolls to the token list. Add Username focuses the username field.
 - [ ] With a token saved, the username field is grayed out and reads "Using @owner from your
@@ -208,6 +213,8 @@ checks below were not separately reported and remain pending.
       gives the new branded image with the new version.
 - [ ] With the next release: 1.0.1 finds it, the alert shows release notes, Install
       relaunches into the new version, and data and widgets are kept.
+- [ ] Signed feed (1.1.3): 1.1.2 updates to 1.1.3, and in 1.1.3 "Check for Updates…" says it
+      is up to date, with no signature error.
 - [ ] A scheduled check (release build) shows a Dock icon and the menu bar panel row
       "Slopometer x is available"; clicking the row brings the alert forward; both clear
       after the alert is dismissed.
