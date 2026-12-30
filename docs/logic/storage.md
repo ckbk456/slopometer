@@ -31,8 +31,15 @@ Empty series IDs are rejected by the API.
 The derived `daily_measurements` table is not used by the MVP; series are derived
 from source records on demand.
 
+`removePullRequests()` (1.1.3) deletes every PR record and the PR part of `sync_state`
+(coverage, incomplete flag, sync times, checkpoints) and keeps the calendar and
+`quota_days`. Removing a token uses it (see [sync](sync.md)).
+
 `eraseAll()` deletes every row in every table, sync state included, and keeps the
 schema; Remove All Data uses it (see below).
+
+Both then rebuild the file with `VACUUM`: SQLite otherwise leaves deleted rows, including
+private PR titles, readable in the file's free pages.
 
 ## Remove All Data (1.0.3)
 
@@ -44,7 +51,8 @@ Trash, so Settings › Uninstall offers this first. In order, it:
    service only, so items whose entry was lost go too. The delete repeats until none
    remain. If Keychain refuses, it reports that and gives the Keychain Access fallback.
    The token list entries go with them.
-3. Waits for a sync already running to finish, so it cannot write records back.
+3. Stops a sync already running, which still holds the tokens, and waits until it has
+   ended, so it cannot write records back.
 4. Erases the cache (`eraseAll()`), unregisters the login item, clears pending and
    shown notifications, deletes the App Group `snapshot.json`, and reloads widgets,
    so the widget shows its empty state.
@@ -65,8 +73,8 @@ enable erase-on-schema-change or use this derived cache as PR quota evidence.
 Credentials never belong in this database.
 
 Deterministic evidence: `Tests/SlopometerCoreTests/MeasurementCacheTests.swift`
-covers repeat writes, isolation, unknown versus zero, rejected writes, and reopen
-persistence. Human/provider checklist: [measurements and sync](../../testing/MANUAL%20TO-DO/measurements-and-sync.md).
+covers repeat writes, isolation, unknown versus zero, rejected writes, reopen
+persistence, and that removed PRs leave nothing readable in the file. Human/provider checklist: [measurements and sync](../../testing/MANUAL%20TO-DO/measurements-and-sync.md).
 
 ## Quota history
 

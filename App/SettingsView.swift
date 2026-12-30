@@ -111,6 +111,13 @@ struct SettingsView: View {
                             Permissions: Pull requests, read-only (Metadata is added automatically)
                             """
                         )
+                        Text(
+                            "The GitHub link fills in the permission and a 90-day expiry. You choose the owner and repositories."
+                        )
+                        Text("What it can read").fontWeight(.semibold)
+                        Text(
+                            "Read-only access to pull requests includes the code changes in them. Slopometer reads only their titles, links, dates, and repository names, but anyone who copies the token could read the code."
+                        )
                         Text("Organizations").fontWeight(.semibold)
                         Text(
                             "A token owned by your account can't see an organization's private repositories. To count those PRs, add another token with the organization as its resource owner. The organization may need to approve it."
@@ -554,6 +561,8 @@ private struct AddTokenSheet: View {
             dismiss()
             return
         case .duplicate: message = "That token is already saved."
+        case .notGitHubToken:
+            message = "That doesn't look like a GitHub token, so it wasn't saved or sent anywhere."
         case .classicNotAllowed:
             message =
                 "That's a classic token, which can also write. Use a fine-grained token instead."
@@ -576,7 +585,7 @@ private struct RemovalSheet: View {
             } else {
                 HStack(spacing: 10) {
                     ProgressView().controlSize(.small)
-                    Text("Removing data. A sync in progress finishes first…")
+                    Text("Removing data. A sync in progress is stopped first…")
                 }
             }
         }

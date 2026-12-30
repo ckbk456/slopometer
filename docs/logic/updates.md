@@ -1,7 +1,7 @@
 # Updates and release identity
 
 Implemented in 1.0.0. Slopometer updates itself with
-[Sparkle 2](https://sparkle-project.org/documentation/) (pinned to 2.10.0), the
+[Sparkle 2](https://sparkle-project.org/documentation/) (pinned to 2.11.1), the
 updater most directly distributed Mac apps use.
 
 ## Identity
@@ -57,8 +57,8 @@ upload, so it can be cached forever. A GitHub release may mirror the DMG, but no
 `App/Updater.swift` starts Sparkle's standard updater at launch. Sparkle downloads the
 appcast (a static XML file listing each release, its archive URL, release notes, and
 an EdDSA signature), compares versions using `CFBundleVersion`, and shows its own
-update alert. Before installing it checks that the archive's signature matches
-`SUPublicEDKey` in `App/Info.plist` and validates the new app's code signature.
+update alert. The archive's signature must match `SUPublicEDKey` in `App/Info.plist`,
+and Sparkle validates the new app's code signature before installing it.
 The sandboxed app installs through Sparkle's installer XPC service
 (`SUEnableInstallerLauncherService` and the `-spks`/`-spki` mach-lookup entitlements);
 it already has outgoing network access, so the downloader service stays off.
@@ -78,12 +78,32 @@ Nothing installs without the person accepting the alert. The check sends Sparkle
 standard request (app version and macOS version in the user agent); system profile
 sending is off.
 
+### Signed feed (1.1.3)
+
+`App/Info.plist` sets three more checks:
+
+- `SURequireSignedFeed`: the appcast itself must carry a valid EdDSA signature, so someone
+  who can change files on the download host cannot change what the update alert says or
+  which release it names. If the signature is missing or wrong, the check fails. After 20 days of
+  failed checks Sparkle offers updates from the feed again without its release notes or
+  links; the archive's signature is still required.
+- `SUVerifyUpdateBeforeExtraction` (required by the first): the archive's signature is
+  checked before it is unpacked, not only before it is installed.
+- `SUAllowsPackageUpdates` off: Slopometer never ships installer packages, so a feed that
+  names one is refused.
+
+`generate_appcast` signs the feed because the release it lists asks for one. The signature
+covers the feed's exact bytes: never edit, reformat, or re-save `appcast.xml` after
+signing; run `generate_appcast` again. Versions before 1.1.3 ignore the feed's signature
+and update as before.
+
 ## Signing key
 
 The EdDSA private key was generated on 2026-10-18 into the release machine's login
 Keychain (Sparkle's `generate_keys`, account `ed25519`). It must be backed up
 (`generate_keys -x <file>`, kept offline): without it, installed copies cannot accept
-any future update. The public key is in `App/Info.plist`. Sparkle's tools are in
+any future update, and since 1.1.3 no feed is accepted either (except through the 20-day
+fallback above). The public key is in `App/Info.plist`. Sparkle's tools are in
 `.build/SourcePackages/artifacts/sparkle/Sparkle/bin/` after `make resolve`.
 
 ## Releasing
@@ -134,7 +154,8 @@ Releases are cut by hand on the release machine; there is no release job yet (se
    `Slopometer-<version>.zip`, put the release notes beside it as
    `Slopometer-<version>.html` and the published `appcast.xml` with them, and run
    `generate_appcast --download-url-prefix https://updates.infinitex.vn/slopometer/
-   --embed-release-notes` on that folder.
+   --embed-release-notes` on that folder. Then check the feed's signature with
+   `sign_update --verify appcast.xml`.
 5. Upload to the R2 bucket `slopometer-releases` under `slopometer/`, in this order so the
    feed never names a missing archive: the zip and `Slopometer-<version>.dmg` (both
    `Cache-Control: public, max-age=31536000, immutable`), then the same image again as

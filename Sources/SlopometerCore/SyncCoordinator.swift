@@ -135,6 +135,9 @@ public actor SyncCoordinator {
                 report.tokenErrors[token.id] = Self.githubError(error)
             }
         }
+        // Stopped before every owner was read, it may not know the account, and naming the
+        // wrong one below would reset the cache.
+        guard !Task.isCancelled else { return report }
         let login = AccountResolver.account(
             owners: request.tokens.map { report.tokenOwners[$0.id] }, fallback: request.login)
         report.login = login

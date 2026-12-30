@@ -19,6 +19,9 @@
     <key>LSApplicationCategoryType</key><string>public.app-category.developer-tools</string>
     <key>SUFeedURL</key><string>https://updates.infinitex.vn/slopometer/appcast.xml</string>
     <key>SUPublicEDKey</key><string>SK0o6/oHyo1roZXs4XG2qI0ZrKFK8hjCcG8prdAr0pY=</string>
+    <key>SUVerifyUpdateBeforeExtraction</key><true/>
+    <key>SURequireSignedFeed</key><true/>
+    <key>SUAllowsPackageUpdates</key><false/>
     <key>SUEnableAutomaticChecks</key><string>$(SLOPOMETER_AUTOMATIC_UPDATE_CHECKS)</string>
     <key>SUEnableInstallerLauncherService</key><true/>
     <key>CFBundleURLTypes</key>

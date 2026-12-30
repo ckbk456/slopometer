@@ -21,7 +21,7 @@ compiled into the app. Copyright (C) 2015-2025 Gwendal Roué; licensed under the
 
 ## Sparkle
 
-In-app updates use [Sparkle](https://github.com/sparkle-project/Sparkle) 2.10.0,
+In-app updates use [Sparkle](https://github.com/sparkle-project/Sparkle) 2.11.1,
 embedded as `Sparkle.framework`. Copyright (c) 2006-2013 Andy Matuschak and other
 contributors; licensed under the [MIT License](App/Resources/Sparkle-LICENSE.txt),
 which also lists the licenses of the components Sparkle bundles.

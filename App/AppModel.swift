@@ -57,6 +57,8 @@ final class AppModel {
     private(set) var widgetProblem: String?
     /// Set when Keychain refused to delete a token, so the token is still saved.
     private(set) var keychainProblem: String?
+    /// Set when a removed token's cached PRs could not be deleted.
+    private(set) var cacheProblem: String?
     /// Set once Remove All Data has started. Nothing syncs again until the app relaunches.
     private(set) var dataRemoved = false
 
@@ -69,6 +71,10 @@ final class AppModel {
     private let cache: MeasurementCache?
     private let coordinator: SyncCoordinator?
     private var pollTask: Task<Void, Never>?
+    /// The sync in progress, so removing a token stops requests that still carry it.
+    private var syncTask: Task<SyncReport, Never>?
+    /// `syncTask` was stopped, so its report and anything it wrote late are discarded.
+    private var syncStopped = false
     private var consecutiveFailures = 0
 
     init() {
@@ -93,6 +99,8 @@ final class AppModel {
             coordinator = nil
             startupError = "The local cache could not be opened: \(error.localizedDescription)"
         }
+        // Versions before 1.1.3 kept cached PRs after the last token was removed.
+        if tokens.isEmpty, (try? cache?.pullRequests().isEmpty) == false { forgetPullRequests() }
         rebuild()
         quotaNotifier.openWindow = { [weak self] in self?.openMainWindow() }
         startPolling()
@@ -193,12 +201,24 @@ final class AppModel {
         guard !dataRemoved, !accountLogin.isEmpty || hasToken else { return }
         lastAttempt = Date()
         // Read at the start of each run, so a queued run uses the latest settings and tokens.
-        let report = await coordinator.sync(
-            SyncRequest(
-                login: accountLogin, tokens: TokenStore.tokens(), timeZone: settings.timeZone,
-                historyDays: settings.historyDays)
-        ) { [weak self] progress in
-            await MainActor.run { self?.advance(to: progress) }
+        let request = SyncRequest(
+            login: accountLogin, tokens: TokenStore.tokens(), timeZone: settings.timeZone,
+            historyDays: settings.historyDays)
+        syncStopped = false
+        let task = Task {
+            await coordinator.sync(request) { [weak self] progress in
+                await MainActor.run { self?.advance(to: progress) }
+            }
+        }
+        syncTask = task
+        let report = await task.value
+        syncTask = nil
+        if syncStopped {
+            syncStage = nil
+            // It may have written PRs after they were deleted with the token.
+            forgetPullRequests()
+            rebuild()
+            return
         }
         var owners: [String: String?] = report.tokenOwners.mapValues { Optional($0) }
         for (id, error) in report.tokenErrors where error == .unauthorized {
@@ -221,6 +241,7 @@ final class AppModel {
     /// Shows each stage and publishes data the sync has already written, so the calendar
     /// and recent PRs appear before older history finishes loading.
     private func advance(to progress: SyncProgress) {
+        guard !syncStopped else { return }
         syncStage = progress.stage
         if progress.cacheChanged { rebuild() }
     }
@@ -238,6 +259,7 @@ final class AppModel {
     enum TokenSaveResult {
         case saved
         case duplicate
+        case notGitHubToken
         case classicNotAllowed
         case keychainFailed
     }
@@ -245,7 +267,7 @@ final class AppModel {
     /// Saves a token; its kind follows GitHub's prefix. Classic tokens need InsecuSlopometer™.
     func addToken(_ token: String, label: String) -> TokenSaveResult {
         let value = token.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !value.isEmpty else { return .keychainFailed }
+        guard AccessToken.isRecognized(value) else { return .notGitHubToken }
         guard AccessToken.Kind(of: value) == .fineGrained || allowsClassicTokens
         else { return .classicNotAllowed }
         if TokenStore.tokens().contains(where: { $0.value == value }) { return .duplicate }
@@ -261,6 +283,8 @@ final class AppModel {
         return .saved
     }
 
+    /// Deletes the token, stops a sync that is using it, and deletes every cached PR, since
+    /// records don't say which token read them. The next sync refetches what is left.
     func removeToken(_ id: String) {
         guard TokenStore.remove(id) else {
             keychainProblem =
@@ -271,8 +295,26 @@ final class AppModel {
         keychainProblem = nil
         tokens = TokenStore.entries()
         lastReport = nil
+        stopSync()
+        forgetPullRequests()
         rebuild()
         Task { await refresh() }
+    }
+
+    private func stopSync() {
+        guard let syncTask else { return }
+        syncStopped = true
+        syncTask.cancel()
+    }
+
+    private func forgetPullRequests() {
+        do {
+            try cache?.removePullRequests()
+            cacheProblem = nil
+        } catch {
+            cacheProblem =
+                "Cached PRs from a removed token could not be deleted: \(error.localizedDescription)"
+        }
     }
 
     // MARK: Remove All Data
@@ -288,7 +330,7 @@ final class AppModel {
     }
 
     /// Deletes everything Slopometer keeps on this Mac: the Keychain tokens first, then,
-    /// once a running sync has finished, the cache, the widget's snapshot, preferences,
+    /// once a running sync has stopped, the cache, the widget's snapshot, preferences,
     /// the login item, and notifications. GitHub keeps the tokens valid; that is for the
     /// person to revoke. The app stays inert until it quits.
     func removeAllData() async -> Removal {
@@ -296,7 +338,9 @@ final class AppModel {
         pollTask?.cancel()
         let removed = tokens
         let keychainCleared = TokenStore.removeAll()
-        // A sync already running could write records back after the cache is erased.
+        // A sync already running still holds the tokens, and could write records back after
+        // the cache is erased.
+        stopSync()
         while gate.isRunning { try? await Task.sleep(for: .milliseconds(200)) }
 
         var problems: [String] = []
@@ -389,6 +433,7 @@ final class AppModel {
         var problems: [String] = []
         if let startupError { problems.append(startupError) }
         if let keychainProblem { problems.append(keychainProblem) }
+        if let cacheProblem { problems.append(cacheProblem) }
         let report = currentReport
         if let error = report?.calendarError { problems.append(error.message) }
         for token in tokens {
