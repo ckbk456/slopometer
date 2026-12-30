@@ -23,7 +23,7 @@ in the menu bar and on a desktop widget.
 🆓 Free and open source. 🙅 No sign-in. All it needs is a public GitHub username.
 
 > [!NOTE]
-> Slopometer does not judge your slop
+> Slopometer does not judge your slop,
 > It does judge how productive you are though
 
 ## 🚀 Get sloppy
@@ -83,8 +83,8 @@ GitHub's contribution total covers commits, PRs, issues, reviews, and more. With
 username, private contributions count only if your profile shows them. To count PRs in an
 organization's private repositories, add one token per organization.
 
-😌 Going without a token is the normal setup, so the app won't nag you about it. If you remove
-your token, a daily PR target pauses until you add one again or switch it to contributions.
+😌 You can use the app with only your username or add a fine-grained token. If you remove
+your token, a daily PR target pauses until you add one again or switch it to track contributions instead.
 
 🔒 Tokens stay in your Mac's Keychain. There is no Slopometer server.
 
